@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form 27B/6</title>
+  <meta name="description" content="Application to Submit an Application. Please allow 84–97 business years for processing.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="paper">
+    <header class="masthead">
+      <div class="stamp">Form 27B/6</div>
+      <h1>Application to Submit an Application</h1>
+      <p class="sub">Department of Unnecessary Paperwork · Rev. 14 (supersedes Rev. 15)</p>
+      <p class="notice">All fields are required. Some fields are more required than others.</p>
+    </header>
+
+    <form id="form" novalidate autocomplete="off">
+      <!-- NAME -->
+      <section class="field">
+        <label for="name">1. Full name</label>
+        <input id="name" type="text" placeholder="e.g. Your Name">
+        <p class="error" id="name-error"></p>
+      </section>
+
+      <!-- EMAIL -->
+      <section class="field">
+        <label for="email">2. Email address</label>
+        <div class="row">
+          <input id="email" type="text" placeholder="you(at)example.com">
+          <button type="button" id="at-btn" class="btn small">Insert @</button>
+        </div>
+        <p class="hint">For security reasons, the @ key has been disabled. Please use the @ Insertion Service™.</p>
+        <p class="error" id="email-error"></p>
+      </section>
+
+      <!-- AGE -->
+      <section class="field">
+        <label for="age">3. Age</label>
+        <select id="age"><option value="">— Select your age —</option></select>
+        <p class="hint">Sorted alphabetically for your convenience.</p>
+        <p class="error" id="age-error"></p>
+      </section>
+
+      <!-- PHONE -->
+      <section class="field">
+        <label for="phone">4. Phone number</label>
+        <div class="phone-display" id="phone-display">(000) 000-0000</div>
+        <input id="phone" type="range" min="0" max="9999999999" step="1" value="0">
+        <p class="hint">Drag to select. Tip: steady hands.</p>
+        <p class="error" id="phone-error"></p>
+      </section>
+
+      <!-- ADDRESS -->
+      <section class="field">
+        <label>5. Home address</label>
+        <div class="address">
+          <div class="sub">
+            <span class="sub-label">Street address</span>
+            <div class="street-out" id="street" aria-live="polite"></div>
+            <div class="wheel-row">
+              <div class="wheel-char" id="wheel-char">A</div>
+              <button type="button" class="btn small" id="wheel-stamp">Stamp character</button>
+              <button type="button" class="btn small ghost" id="wheel-back">⌫ Undo</button>
+            </div>
+            <p class="hint">Keyboards are not permitted for street addresses. Characters rotate for your convenience. The wheel gets faster as you go.</p>
+            <p class="error" id="street-error"></p>
+          </div>
+
+          <div class="sub">
+            <label class="sub-label" for="apt">Apartment / Suite (required)</label>
+            <input id="apt" type="text">
+            <p class="error" id="apt-error"></p>
+          </div>
+
+          <div class="sub">
+            <label class="sub-label" for="city">City</label>
+            <input id="city" type="text">
+            <p class="hint">Smart Autocorrect™ is enabled.</p>
+            <p class="error" id="city-error"></p>
+          </div>
+
+          <div class="sub">
+            <label class="sub-label" for="region">State (required even if your country does not have states)</label>
+            <select id="region"><option value="">— Select state —</option></select>
+            <p class="hint">Options are reshuffled every time you open the list, for security.</p>
+          </div>
+
+          <div class="sub">
+            <label class="sub-label" for="zip">ZIP code (Roman numerals only)</label>
+            <input id="zip" type="text" spellcheck="false" placeholder="e.g. MMMMMMMMMMCMLXXXIV">
+            <p class="hint" id="zip-preview">= nothing yet</p>
+            <p class="error" id="zip-error"></p>
+          </div>
+
+          <div class="sub">
+            <label class="sub-label" for="country">Country</label>
+            <select id="country"><option value="">— Select country —</option></select>
+            <p class="hint">Listed in official filing order.</p>
+          </div>
+
+          <button type="button" class="btn" id="verify-address">Verify address</button>
+          <div class="suggest" id="suggest" hidden></div>
+          <p class="error" id="address-error"></p>
+        </div>
+      </section>
+
+      <!-- PASSWORD -->
+      <section class="field">
+        <label for="password">6. Create a password</label>
+        <input id="password" type="text" spellcheck="false">
+        <p class="hint">Length: <span id="pw-len">0</span></p>
+        <ul class="rules" id="rules"></ul>
+      </section>
+
+      <section class="field">
+        <label for="password2">7. Confirm password</label>
+        <input id="password2" type="password" spellcheck="false">
+        <p class="error" id="password2-error"></p>
+      </section>
+
+      <!-- CAPTCHA -->
+      <section class="field">
+        <label>8. Prove you are human</label>
+        <div class="captcha">
+          <div class="captcha-head" id="captcha-prompt"></div>
+          <div class="captcha-grid" id="captcha-grid"></div>
+          <div class="captcha-foot">
+            <button type="button" class="btn small ghost" id="captcha-skip">Skip</button>
+            <button type="button" class="btn small" id="captcha-verify">Verify</button>
+          </div>
+        </div>
+        <p class="error" id="captcha-error"></p>
+      </section>
+
+      <!-- TERMS -->
+      <section class="field">
+        <label>9. Terms &amp; Conditions</label>
+        <div class="terms" id="terms"></div>
+        <label class="check">
+          <input type="checkbox" id="terms-check" disabled>
+          <span>I have read and agree to the Terms (please scroll to the bottom)</span>
+        </label>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="field">
+        <label>10. Communication preferences</label>
+        <label class="check">
+          <input type="checkbox" id="newsletter">
+          <span id="newsletter-label"></span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn big primary" id="continue">Continue →</button>
+        <div class="submit-zone" id="submit-zone">
+          <button type="button" class="btn tiny" id="submit">submit</button>
+        </div>
+      </div>
+      <p class="error" id="form-error"></p>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <h2 id="modal-title">Submitting…</h2>
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+      <p id="modal-text">Please do not close, refresh, blink, or think about this window.</p>
+      <button type="button" class="btn" id="modal-btn" hidden>Submit another application</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
