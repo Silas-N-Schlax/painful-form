@@ -60,12 +60,15 @@
           <div class="sub">
             <span class="sub-label">Street address</span>
             <div class="street-out" id="street" aria-live="polite"></div>
-            <div class="wheel-row">
-              <div class="wheel-char" id="wheel-char">A</div>
-              <button type="button" class="btn small" id="wheel-stamp">Stamp character</button>
-              <button type="button" class="btn small ghost" id="wheel-back">⌫ Undo</button>
+            <div class="dice-tray">
+              <div class="dice-row" id="dice" role="group" aria-label="Character dice. Pick one to add it to your street address."></div>
+              <div class="dice-controls">
+                <button type="button" class="btn small" id="dice-roll"><span aria-hidden="true">🎲</span> Reroll</button>
+                <button type="button" class="btn small ghost" id="dice-undo">Undo</button>
+                <span class="roll-count" id="roll-count">Roll #1</span>
+              </div>
             </div>
-            <p class="hint">Keyboards are not permitted for street addresses. Characters rotate for your convenience. The wheel gets faster as you go.</p>
+            <p class="hint">No keyboards. Pick a die to keep its character; then everything rerolls. Yahtzee, but for paperwork.</p>
             <p class="error" id="street-error"></p>
           </div>
 

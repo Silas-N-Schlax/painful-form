@@ -122,29 +122,40 @@ const unverify = () => {
   $("suggest").hidden = true;
 };
 
-// Street: no keyboard, just a rotating character wheel that speeds up
-const wheelChars = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-#";
-let wheelPos = 1;
-let wheelSpeed = 260;
+// Street: no keyboard. Yahtzee rules: roll six character dice, keep one, everything rerolls.
+const diceChars = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-#";
+const diceBox = $("dice");
 let street = "";
+let rolls = 0;
 
 function renderStreet() {
   $("street").textContent = street.replace(/ /g, " ") || " ";
 }
-function tickWheel() {
-  wheelPos = (wheelPos + 1) % wheelChars.length;
-  const c = wheelChars[wheelPos];
-  $("wheel-char").textContent = c === " " ? "␣" : c;
-  setTimeout(tickWheel, wheelSpeed);
+function rollDice() {
+  rolls++;
+  $("roll-count").textContent = `Roll #${rolls}`;
+  diceBox.replaceChildren(...Array.from({ length: 6 }, () => {
+    const c = diceChars[Math.floor(Math.random() * diceChars.length)];
+    const die = document.createElement("button");
+    die.type = "button";
+    die.className = "die rolling";
+    die.textContent = c === " " ? "␣" : c;
+    die.setAttribute("aria-label", c === " " ? "space" : c);
+    die.addEventListener("click", () => {
+      street += c;
+      $("street-error").textContent = "";
+      renderStreet();
+      unverify();
+      rollDice();
+    });
+    return die;
+  }));
 }
-$("wheel-stamp").addEventListener("click", () => {
-  street += wheelChars[wheelPos];
-  wheelSpeed = Math.max(80, wheelSpeed - 15);
-  $("street-error").textContent = "";
-  renderStreet();
-  unverify();
+$("dice-roll").addEventListener("click", () => {
+  rollDice();
+  if (rolls === 50) toast("50 rolls. The house always wins.");
 });
-$("wheel-back").addEventListener("click", () => {
+$("dice-undo").addEventListener("click", () => {
   if (!street) return;
   // Undo removes a random character. It's more fair that way.
   const i = Math.floor(Math.random() * street.length);
@@ -154,7 +165,7 @@ $("wheel-back").addEventListener("click", () => {
   if (street.length) toast("Undo removed a character. Not necessarily the last one.");
 });
 renderStreet();
-tickWheel();
+rollDice();
 
 // Apartment: required, and "N/A" is not an apartment
 const noApt = "i do not have an apartment number and i am sorry";
