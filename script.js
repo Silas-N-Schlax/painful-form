@@ -307,7 +307,7 @@ $("verify-address").addEventListener("click", async () => {
   const suggestion = `${mangled}, TOAD SUCK, ARKANSAS ${zipStr}`;
   const box = $("suggest");
   box.hidden = false;
-  box.innerHTML = `<p><strong>We couldn't verify your address.</strong> Did you mean:</p>
+  box.innerHTML = `<p class="suggest-title">We couldn't verify your address. Did you mean:</p>
     <p class="suggest-addr"></p>
     <div class="suggest-actions">
       <button type="button" class="btn primary" id="use-suggested">Use suggested address</button>
@@ -555,6 +555,7 @@ async function runSubmission() {
   const modal = $("modal"), fill = $("bar-fill"), title = $("modal-title"), text = $("modal-text");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   modal.hidden = false;
+  modal.querySelector(".modal-card").focus();
   for (let p = 0; p <= 99; p += 3) {
     fill.style.width = Math.min(p, 99) + "%";
     await wait(60);
@@ -580,5 +581,6 @@ async function runSubmission() {
     "Estimated processing time: 84–97 business years. " +
     `Your rejection letter will be mailed to ${state.mailTo}. Please do not contact us.`;
   $("modal-btn").hidden = false;
+  $("modal-btn").focus();
 }
 $("modal-btn").addEventListener("click", () => location.reload());

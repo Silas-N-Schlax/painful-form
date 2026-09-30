@@ -170,10 +170,11 @@
   <div class="toast" id="toast" role="status"></div>
 
   <div class="modal" id="modal" hidden>
-    <div class="modal-card">
+    <div class="modal-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <div class="stamp">Form 27B/6 · Processing</div>
       <h2 id="modal-title">Submitting…</h2>
       <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
-      <p id="modal-text">Please do not close, refresh, blink, or think about this window.</p>
+      <p id="modal-text" aria-live="polite">Please do not close, refresh, blink, or think about this window.</p>
       <button type="button" class="btn" id="modal-btn" hidden>Submit another application</button>
     </div>
   </div>

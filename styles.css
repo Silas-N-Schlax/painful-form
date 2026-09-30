@@ -155,37 +155,80 @@ input[type="range"] { width: 100%; accent-color: var(--blue); }
 .submit-zone { position: relative; flex: 1; min-width: 160px; height: 90px; }
 .submit-zone .btn { position: absolute; left: 0; top: 30px; transition: left .15s, top .15s; }
 
-/* toast */
+/* toast: a notice slip that slides up from the bottom */
 .toast {
   position: fixed;
   left: 50%;
   bottom: 24px;
-  transform: translate(-50%, 150%);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: max-content;
+  max-width: min(440px, calc(100% - 32px));
+  padding: 12px 16px;
   background: var(--ink);
-  color: #fff;
-  padding: 12px 18px;
+  color: var(--paper);
   font-size: 15px;
-  max-width: calc(100% - 32px);
-  transition: transform .25s;
+  line-height: 1.4;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.5);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity .2s, transform .25s;
+  pointer-events: none;
   z-index: 20;
 }
-.toast.show { transform: translate(-50%, 0); }
+.toast::before {
+  content: "Notice";
+  flex: none;
+  font: 700 11px/1 "Courier New", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #e8b4ae;
+  border: 1px solid currentColor;
+  padding: 3px 5px;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* modal */
+/* modal: the processing slip */
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(20,18,14,.7);
+  background: rgba(20,18,14,.65);
   display: grid;
   place-items: center;
   padding: 16px;
   z-index: 10;
+  animation: fade-in .2s ease-out;
 }
 .modal[hidden] { display: none; }
-.modal-card { background: var(--paper); padding: 28px; max-width: 440px; width: 100%; text-align: center; border: 1px solid var(--line); }
-.modal-card h2 { margin: 0 0 16px; }
-.bar { height: 18px; border: 1px solid var(--ink); background: #fff; }
-.bar-fill { height: 100%; width: 0; background: var(--blue); transition: width .3s linear; }
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px 28px 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px -20px rgba(0,0,0,.6);
+  text-align: left;
+  animation: rise-in .3s ease-out;
+}
+.modal-card:focus { outline: none; }
+.modal-card .stamp { margin-bottom: 14px; }
+.modal-card h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.2; }
+.modal-card p { margin: 14px 0 0; }
+.modal-card .btn { margin-top: 20px; width: 100%; }
+.bar { height: 14px; border: 1px solid var(--ink); background: #fff; }
+.bar-fill {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(-45deg, var(--blue) 0 10px, #2b5f9e 10px 20px);
+  transition: width .3s linear;
+}
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  .modal, .modal-card { animation: none; }
+  .toast { transition: opacity .2s; transform: translate(-50%, 0); }
+}
 
 .shake { animation: shake .35s; }
 @keyframes shake {
@@ -250,11 +293,22 @@ input[type="range"] { width: 100%; accent-color: var(--blue); }
   100% { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .die.rolling { animation: none; } }
-.suggest { border: 2px solid #e0a800; background: #fff8e1; padding: 12px 14px; }
+.suggest {
+  border: 1px solid #d9b44a;
+  background: #fff8e1;
+  padding: 14px 16px;
+  box-shadow: 0 6px 18px -12px rgba(0,0,0,.4);
+}
 .suggest p { margin: 0 0 10px; }
 .suggest p:last-child { margin: 0; }
-.suggest-addr { font: 700 15px "Courier New", monospace; }
-.suggest-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.suggest-title { font-weight: 700; }
+.suggest-addr {
+  font: 700 15px "Courier New", monospace;
+  background: #fff;
+  border: 1px dashed #d9b44a;
+  padding: 8px 10px;
+}
+.suggest-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 .suggest .btn.tiny { white-space: normal; text-align: left; }
 
 #apt-error { user-select: none; -webkit-user-select: none; }
