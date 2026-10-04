@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Form 27B/6</title>
+  <title>Form 27B/6 | Office of Administrative Records</title>
   <meta name="description" content="Application to Submit an Application. Please allow 84–97 business years for processing.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">← Online services</a></nav>
   <main class="paper">
     <header class="masthead">
       <div class="stamp">Form 27B/6</div>
       <h1>Application to Submit an Application</h1>
-      <p class="sub">Department of Unnecessary Paperwork · Rev. 14 (supersedes Rev. 15)</p>
+      <p class="sub">Office of Administrative Records · Rev. 14 (supersedes Rev. 15)</p>
       <p class="notice">All fields are required. Some fields are more required than others.</p>
     </header>
 
@@ -175,10 +176,15 @@
       <h2 id="modal-title">Submitting…</h2>
       <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
       <p id="modal-text" aria-live="polite">Please do not close, refresh, blink, or think about this window.</p>
-      <button type="button" class="btn" id="modal-btn" hidden>Submit another application</button>
+      <div class="modal-actions">
+        <a class="btn primary" id="modal-home" href="index.html" hidden>Continue to Online Services</a>
+        <button type="button" class="btn" id="modal-btn" hidden>Submit another application</button>
+      </div>
     </div>
   </div>
 
+  <script src="records.js"></script>
+  <script src="shared.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

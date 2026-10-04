@@ -1,19 +1,4 @@
-const $ = (id) => document.getElementById(id);
 const state = { name: false, captcha: false, address: false, city: false, mailTo: "" };
-
-function toast(msg, ms = 2600) {
-  const t = $("toast");
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.classList.remove("show"), ms);
-}
-
-function shake(el) {
-  el.classList.remove("shake");
-  void el.offsetWidth;
-  el.classList.add("shake");
-}
 
 /* ---------- 1. NAME ---------- */
 const nameErrors = [
@@ -576,11 +561,30 @@ async function runSubmission() {
   await wait(1200);
   fill.style.width = "100%";
   fill.style.background = "var(--green)";
+  const number = Math.floor(Math.random() * 9e6) + 1e6;
+  Records.applicant = {
+    number,
+    name: $("name").value,
+    email: email.value,
+    mailTo: state.mailTo,
+    address: {
+      street: street.trim(),
+      apt: $("apt").value.trim(),
+      city: $("city").value.trim(),
+      state: region.value,
+      zip: zipValue(),
+      country: $("country").value,
+    },
+    filedAt: new Date().toISOString(),
+  };
   title.textContent = "Just kidding 🎉";
-  text.textContent = `Application received, Kevin. You are applicant #${(Math.floor(Math.random() * 9e6) + 1e6).toLocaleString()}. ` +
+  text.textContent = `Application received, ${$("name").value}. You are applicant #${number.toLocaleString()}. ` +
+    "Write that down. You will need it for every other form, and we will not say it again. " +
     "Estimated processing time: 84–97 business years. " +
-    `Your rejection letter will be mailed to ${state.mailTo}. Please do not contact us.`;
+    `Your rejection letter will be mailed to ${state.mailTo}. Please do not contact us. ` +
+    "You may now submit your actual application.";
+  $("modal-home").hidden = false;
   $("modal-btn").hidden = false;
-  $("modal-btn").focus();
+  $("modal-home").focus();
 }
 $("modal-btn").addEventListener("click", () => location.reload());
