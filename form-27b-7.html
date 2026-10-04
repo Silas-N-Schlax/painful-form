@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form 27B/7 | Office of Administrative Records</title>
+  <meta name="description" content="Application (General). The application your Application to Submit an Application applied for.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">← Online services</a></nav>
+  <main class="paper">
+    <header class="masthead">
+      <div class="stamp">Form 27B/7</div>
+      <h1>Application (General)</h1>
+      <p class="sub">Office of Administrative Records · Rev. 1 (do not use Rev. 1)</p>
+      <p class="notice">This is the application. Your Application to Submit an Application was for this. Please read that sentence again if needed.</p>
+    </header>
+
+    <section class="gate" id="gate" hidden>
+      <h2>Application to Submit an Application required</h2>
+      <p>You have not applied to submit an application. Please submit Form 27B/6 first, then return here to submit the application you applied to submit.</p>
+      <a class="btn primary" href="form-27b-6.html">Start Form 27B/6</a>
+    </section>
+
+    <form id="form" novalidate autocomplete="off" hidden>
+      <!-- 1. APPLICANT NUMBER -->
+      <section class="field">
+        <label>1. Applicant number</label>
+        <div class="wheels" id="wheels"></div>
+        <p class="hint">Dial in your applicant number. The dials are geared together for durability, so turning one also turns the one to its right.</p>
+        <p class="error" id="wheels-error"></p>
+      </section>
+
+      <!-- 2. TYPE -->
+      <section class="field">
+        <label for="type-1">2. Type of application</label>
+        <div class="types" id="types"></div>
+        <p class="hint">Select the most specific general category.</p>
+        <p class="error" id="type-error"></p>
+      </section>
+
+      <!-- 3. DESCRIPTION -->
+      <section class="field">
+        <label for="about">3. Describe yourself in exactly seven words</label>
+        <input id="about" type="text" spellcheck="false">
+        <p class="hint">Our "E" key is out for repair. Please avoid it. Words: <span id="about-count">0</span>/7</p>
+        <p class="error" id="about-error"></p>
+      </section>
+
+      <!-- 4. REVIEW -->
+      <section class="field">
+        <label>4. How was your experience with Form 27B/6?</label>
+        <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+        <p class="error" id="stars-error"></p>
+      </section>
+
+      <!-- 5. SUPPORTING DOCUMENT -->
+      <section class="field">
+        <label for="doc">5. Supporting document</label>
+        <input id="doc" class="file" type="file">
+        <p class="hint">Attach any document that supports your application. Fax format required.</p>
+        <p class="error" id="doc-error"></p>
+      </section>
+
+      <!-- 6. FINGERPRINT -->
+      <section class="field">
+        <label>6. Fingerprint</label>
+        <div class="print-pad" id="print-pad">
+          <span class="print-pad__label" id="print-label">Rub your finger (or mouse) here, gently</span>
+          <span class="print-pad__meter"><span id="print-fill"></span></span>
+        </div>
+        <p class="error" id="print-error"></p>
+      </section>
+
+      <!-- 7. SUPERVISOR -->
+      <section class="field">
+        <label>7. Supervisor approval</label>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="chat-actions">
+          <button type="button" class="btn small" id="ask-gary">Request approval</button>
+          <button type="button" class="btn small" id="still-here" hidden>Yes, I'm still here</button>
+        </div>
+        <p class="hint">Applications are reviewed by the supervisor on duty.</p>
+      </section>
+
+      <!-- 8. DELIVERY -->
+      <section class="field">
+        <fieldset class="methods">
+          <legend>8. Submission method</legend>
+          <label class="check"><input type="radio" name="method" value="online" disabled> <span>Online (currently unavailable online)</span></label>
+          <label class="check"><input type="radio" name="method" value="fax"> <span>Fax</span></label>
+          <label class="check"><input type="radio" name="method" value="mail"> <span>Mail</span></label>
+          <label class="check"><input type="radio" name="method" value="person"> <span>In person</span></label>
+          <label class="check"><input type="radio" name="method" value="pigeon"> <span>Carrier pigeon</span></label>
+        </fieldset>
+        <p class="error" id="method-error"></p>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn big primary" id="submit-app">Submit</button>
+        <p class="hint">The submit button is also the don't-submit button. Timing is everything.</p>
+      </div>
+      <p class="error" id="form-error"></p>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <div class="stamp">Form 27B/7 · Received</div>
+      <h2 id="modal-title">Application received</h2>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <a class="btn primary" href="index.html">Back to Online Services</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="records.js"></script>
+  <script src="shared.js"></script>
+  <script src="form-27b-7.js"></script>
+</body>
+</html>
