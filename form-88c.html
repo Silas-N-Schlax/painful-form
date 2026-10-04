@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form 88-C | Office of Administrative Records</title>
+  <meta name="description" content="Report a Change of Address. Your old address will continue to receive mail out of respect for tradition.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">← Online services</a></nav>
+  <main class="paper">
+    <header class="masthead">
+      <div class="stamp">Form 88-C</div>
+      <h1>Report a Change of Address</h1>
+      <p class="sub">Office of Administrative Records · Rev. 3 (now with fewer revisions)</p>
+      <p class="notice">Moving is stressful. This form is here to make sure it stays that way.</p>
+    </header>
+
+    <!-- Shown when there's no Form 27B/6 on file -->
+    <section class="gate" id="gate" hidden>
+      <h2>No application on file</h2>
+      <p>We couldn't find a Form 27B/6 (Application to Submit an Application) for this browser. You must submit one before you can change an address, because we need an address to change.</p>
+      <a class="btn primary" href="form-27b-6.html">Start Form 27B/6</a>
+    </section>
+
+    <form id="form" novalidate autocomplete="off" hidden>
+      <!-- 1. APPLICANT NUMBER -->
+      <section class="field">
+        <label for="applicant">1. Applicant number</label>
+        <input id="applicant" type="text" inputmode="numeric" spellcheck="false" placeholder="From your Form 27B/6">
+        <p class="hint">For security, applicant numbers are entered right to left.</p>
+        <button type="button" class="btn small ghost" id="forgot">I forgot my applicant number</button>
+        <div class="recover" id="recover" hidden>
+          <label class="sub-label" for="security">Security question: What name did we assign you?</label>
+          <div class="row">
+            <input id="security" type="text">
+            <button type="button" class="btn small" id="security-check">Answer</button>
+          </div>
+          <p class="hint" id="security-result"></p>
+        </div>
+        <p class="error" id="applicant-error"></p>
+      </section>
+
+      <!-- 2. OLD ADDRESS -->
+      <section class="field">
+        <label>2. Current address on file</label>
+        <div class="on-file" id="on-file"></div>
+        <p class="hint">To confirm you really lived here, draw your old front door from memory.</p>
+        <canvas class="door" id="door" width="560" height="240" aria-label="Drawing area for your old front door"></canvas>
+        <div class="door-actions">
+          <button type="button" class="btn small" id="door-submit">Submit drawing</button>
+          <button type="button" class="btn small ghost" id="door-clear">Start over</button>
+        </div>
+        <p class="error" id="door-error"></p>
+      </section>
+
+      <!-- 3. NEW STREET -->
+      <section class="field">
+        <label for="nato">3. New street address</label>
+        <textarea id="nato" rows="3" spellcheck="false" placeholder="e.g. one two space mike alpha india november"></textarea>
+        <p class="hint">Our clerk only accepts addresses read aloud over the radio. Spell it using the phonetic alphabet. Say "space" for a space.</p>
+        <details class="appendix">
+          <summary>Appendix F: Phonetic alphabet</summary>
+          <p>Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu. Numbers: zero one two three four five six seven eight niner. Also: space, dash, stop.</p>
+        </details>
+        <div class="decoded">Clerk heard: <span id="nato-out">nothing yet</span></div>
+        <p class="error" id="nato-error"></p>
+      </section>
+
+      <!-- 4. NEW CITY -->
+      <section class="field">
+        <label for="new-city">4. New city</label>
+        <input id="new-city" type="text">
+        <p class="hint">For faster sorting, city names are filed in alphabetical order.</p>
+        <div class="decoded" id="city-filed" hidden>Filed as: <span id="city-sorted"></span></div>
+        <label class="check" id="city-ok-row" hidden>
+          <input type="checkbox" id="city-ok">
+          <span>I understand my mail carrier has been trained to unscramble this.</span>
+        </label>
+      </section>
+
+      <!-- 5. MOVE DATE -->
+      <section class="field">
+        <label>5. Date of move</label>
+        <div class="day-counter">
+          <div class="day-counter__value">Day <span id="day-n">0</span></div>
+          <div class="day-counter__date" id="day-date"></div>
+        </div>
+        <div class="day-buttons" id="day-buttons"></div>
+        <p class="hint">Dates are entered as days since the founding of the Office (Wednesday, March 3, 1847). It's the only calendar we trust.</p>
+        <p class="error" id="day-error"></p>
+      </section>
+
+      <!-- 6. REASON -->
+      <section class="field">
+        <fieldset class="reasons">
+          <legend>6. Reason for moving</legend>
+          <label class="check"><input type="radio" name="reason" value="job"> <span>Job relocation</span></label>
+          <label class="check"><input type="radio" name="reason" value="scenery"> <span>Needed a change of scenery</span></label>
+          <label class="check"><input type="radio" name="reason" value="ghosts-nice"> <span>Ghosts (friendly)</span></label>
+          <label class="check"><input type="radio" name="reason" value="ghosts-mean"> <span>Ghosts (unfriendly)</span></label>
+          <label class="check"><input type="radio" name="reason" value="drums"> <span>Neighbor took up the drums</span></label>
+          <label class="check"><input type="radio" name="reason" value="other"> <span>Other (please explain)</span></label>
+        </fieldset>
+        <div class="explain" id="explain" hidden>
+          <label class="sub-label" for="explain-text">Explanation (at least 20 characters)</label>
+          <textarea id="explain-text" rows="2" spellcheck="false"></textarea>
+          <p class="hint">Consonants are reserved for official use. Please explain using vowels only. <span id="explain-count">0</span>/20</p>
+        </div>
+        <p class="error" id="reason-error"></p>
+      </section>
+
+      <!-- 7. FEE -->
+      <section class="field">
+        <label>7. Processing fee: $0.37</label>
+        <div class="coins" id="coins"></div>
+        <div class="coin-slot">Inserted: <strong id="coin-total">$0.00</strong> of $0.37 <button type="button" class="btn small ghost" id="coin-return">Coin return</button></div>
+        <p class="hint">Exact change only. We do not make change. We barely make forms.</p>
+        <p class="error" id="coin-error"></p>
+      </section>
+
+      <!-- 8. SIGNATURE -->
+      <section class="field">
+        <label>8. Signature</label>
+        <button type="button" class="btn hold" id="hold">
+          <span class="hold__fill" id="hold-fill"></span>
+          <span class="hold__label" id="hold-label">Press and hold to sign</span>
+        </button>
+        <p class="hint">Hold for 5 seconds. Signatures must be steady, deliberate, and a little uncomfortable.</p>
+        <p class="error" id="hold-error"></p>
+      </section>
+
+      <!-- 9. WITNESS -->
+      <section class="field">
+        <label>9. Witness</label>
+        <div class="witness">
+          <button type="button" class="btn small" id="witness-you">I, the applicant, am present</button>
+          <button type="button" class="btn small" id="witness-them">I, the witness, am also present</button>
+        </div>
+        <p class="hint">A witness must confirm within one second of you. Both buttons, two people. We're trusting you on the "two people" part.</p>
+        <p class="error" id="witness-error"></p>
+      </section>
+
+      <div class="actions actions--queue">
+        <button type="button" class="btn big primary" id="take-number">Take a number</button>
+        <div class="queue" id="queue" hidden>
+          <div class="queue__ticket">Your number <strong id="queue-mine">—</strong></div>
+          <div class="queue__serving">Now serving <strong id="queue-now">—</strong></div>
+        </div>
+      </div>
+      <p class="error" id="form-error"></p>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <div class="stamp">Form 88-C · Received</div>
+      <h2 id="modal-title">Change of address received</h2>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <a class="btn primary" href="index.html">Back to Online Services</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="records.js"></script>
+  <script src="shared.js"></script>
+  <script src="form-88c.js"></script>
+</body>
+</html>

@@ -19,6 +19,9 @@ body {
   font: 16px/1.5 Georgia, "Times New Roman", serif;
 }
 
+.crumbs { max-width: 640px; margin: 0 auto 12px; font-size: 15px; }
+.crumbs a { color: var(--ink); }
+
 .paper {
   max-width: 640px;
   margin: 0 auto;
@@ -142,6 +145,7 @@ input[type="range"] { width: 100%; accent-color: var(--blue); }
 
 .check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-size: 15px; }
 .check input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.check[hidden] { display: none; }
 
 /* actions */
 .actions {
@@ -215,7 +219,9 @@ input[type="range"] { width: 100%; accent-color: var(--blue); }
 .modal-card .stamp { margin-bottom: 14px; }
 .modal-card h2 { margin: 0 0 16px; font-size: 24px; line-height: 1.2; }
 .modal-card p { margin: 14px 0 0; }
-.modal-card .btn { margin-top: 20px; width: 100%; }
+.modal-actions { display: grid; gap: 10px; margin-top: 20px; }
+.modal-actions .btn { width: 100%; text-align: center; text-decoration: none; }
+.modal-actions .btn[hidden] { display: none; }
 .bar { height: 14px; border: 1px solid var(--ink); background: #fff; }
 .bar-fill {
   height: 100%;
@@ -312,3 +318,171 @@ input[type="range"] { width: 100%; accent-color: var(--blue); }
 .suggest .btn.tiny { white-space: normal; text-align: left; }
 
 #apt-error { user-select: none; -webkit-user-select: none; }
+
+/* ---------- shared by Forms 88-C and 27B/7 ---------- */
+textarea {
+  width: 100%;
+  font: 16px "Courier New", monospace;
+  padding: 10px 12px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 0;
+  resize: vertical;
+}
+textarea:focus { outline: 3px solid rgba(31,78,140,.3); outline-offset: 1px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset > legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+
+.gate { border: 1px solid var(--line); background: #fff; padding: 20px; }
+.gate h2 { margin: 0 0 8px; font-size: 22px; }
+.gate p { margin: 0 0 16px; }
+.gate .btn { display: inline-block; text-decoration: none; }
+
+.decoded {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px dashed var(--line);
+  font: 14px "Courier New", monospace;
+  color: var(--muted);
+}
+.decoded span { color: var(--ink); font-weight: 700; word-break: break-all; }
+.decoded[hidden] { display: none; }
+
+/* 88-C: applicant number recovery */
+.recover { margin-top: 10px; padding: 12px; background: #fff; border: 1px solid var(--line); }
+.recover[hidden] { display: none; }
+
+/* 88-C: address on file + door drawing */
+.on-file {
+  font: 700 15px "Courier New", monospace;
+  white-space: pre-line;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.door {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 240;
+  margin-top: 8px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    repeating-linear-gradient(45deg, var(--line) 0 6px, transparent 6px 12px) border-box;
+  border: 6px solid transparent;
+  cursor: crosshair;
+  touch-action: none;
+}
+.door-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+/* 88-C: phonetic appendix */
+.appendix { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.appendix summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.appendix p { margin: 6px 0 0; font-family: "Courier New", monospace; }
+
+/* 88-C: day counter */
+.day-counter { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; background: #fff; border: 1px solid var(--ink); }
+.day-counter__value { font: 700 24px "Courier New", monospace; }
+.day-counter__date { font-size: 14px; color: var(--muted); }
+.day-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.day-buttons .btn { font-family: "Courier New", monospace; }
+
+/* 88-C: reasons */
+.reasons { display: grid; gap: 6px; }
+.explain { margin-top: 10px; }
+.explain[hidden] { display: none; }
+
+/* 88-C: coins */
+.coins { display: flex; gap: 10px; flex-wrap: wrap; }
+.coin {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid #8a6d1f;
+  background: radial-gradient(circle at 35% 30%, #f3dc8a, #c9a445 70%);
+  font: 700 15px Georgia, serif;
+  color: #4a3a0e;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #8a6d1f;
+}
+.coin:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a6d1f; }
+.coin-slot { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 15px; flex-wrap: wrap; }
+
+/* 88-C: press-and-hold signature */
+.btn.hold { position: relative; overflow: hidden; width: 100%; max-width: 340px; padding: 14px 16px; user-select: none; touch-action: none; }
+.hold__fill { position: absolute; inset: 0 auto 0 0; width: 0; background: rgba(31,78,140,.18); }
+.hold__label { position: relative; }
+.btn.hold.hold--done { border-color: var(--green); color: var(--green); cursor: default; }
+.btn.hold.hold--done .hold__fill { width: 100%; background: rgba(46,125,50,.12); }
+
+/* 88-C: witness */
+.witness { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* 88-C: take a number */
+.actions--queue { justify-content: space-between; }
+.queue { display: flex; gap: 10px; }
+.queue[hidden] { display: none; }
+.queue__ticket, .queue__serving {
+  display: grid;
+  text-align: center;
+  padding: 8px 14px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border: 1px solid var(--ink);
+  background: #fff;
+}
+.queue__ticket strong, .queue__serving strong { font: 700 28px "Courier New", monospace; letter-spacing: 0; }
+.queue__serving { background: var(--ink); color: #ff6b5f; }
+
+/* 27B/7: geared dials */
+.wheels { display: flex; gap: 6px; flex-wrap: wrap; }
+.wheel { display: grid; justify-items: center; border: 1px solid var(--ink); background: #fff; width: 44px; }
+.wheel button { width: 100%; border: 0; background: #f0ebdd; font-size: 12px; padding: 4px 0; cursor: pointer; color: var(--ink); }
+.wheel button:hover { background: #e4dcc6; }
+.wheel__digit { font: 700 26px "Courier New", monospace; padding: 4px 0; }
+
+/* 27B/7: category selects */
+.types { display: grid; gap: 8px; }
+
+/* 27B/7: stars */
+.stars { display: flex; gap: 4px; }
+.star { font-size: 34px; line-height: 1; border: 0; background: none; color: #cfc6b0; cursor: pointer; padding: 2px; }
+.star--on { color: #e0a800; }
+
+/* 27B/7: file */
+.file { font: 15px Georgia, serif; }
+
+/* 27B/7: fingerprint pad */
+.print-pad {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  height: 150px;
+  padding: 16px;
+  border: 2px dashed var(--muted);
+  background: repeating-radial-gradient(circle at 50% 60%, transparent 0 7px, rgba(35,32,26,.06) 7px 9px), #fff;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.print-pad__label { font-size: 15px; color: var(--muted); }
+.print-pad__meter { width: min(260px, 100%); height: 8px; border: 1px solid var(--ink); background: #fff; }
+.print-pad__meter span { display: block; height: 100%; width: 0; background: var(--blue); }
+.print-pad--done { border-color: var(--green); border-style: solid; cursor: default; }
+.print-pad--done .print-pad__meter span { background: var(--green); }
+
+/* 27B/7: Gary */
+.chat { min-height: 60px; max-height: 220px; overflow-y: auto; padding: 10px 12px; background: #fff; border: 1px solid var(--line); font: 14px "Courier New", monospace; }
+.chat:empty::before { content: "No messages. Gary is presumably around."; color: var(--muted); }
+.chat__line { margin: 0 0 6px; }
+.chat__line--you { color: var(--blue); }
+.chat__line--status { color: var(--muted); font-style: italic; }
+.chat-actions { display: flex; gap: 8px; margin-top: 8px; }
+.chat-actions .btn[hidden] { display: none; }
+
+/* 27B/7: methods */
+.methods { display: grid; gap: 6px; }
+.methods input:disabled + span { color: var(--muted); text-decoration: line-through; }
