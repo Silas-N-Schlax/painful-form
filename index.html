@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Services | Office of Administrative Records</title>
+  <meta name="description" content="Apply, file, and request records online with the Office of Administrative Records.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231f3a5f'/><circle cx='50' cy='50' r='34' fill='none' stroke='%23c9a24a' stroke-width='5'/><path d='M50 30l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z' fill='%23c9a24a'/></svg>">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html">
+        <svg class="brand__seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#1f3a5f"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width="3"/>
+          <circle cx="50" cy="50" r="31" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+          <path d="M50 29l6 13.5 14.5 1-11 9.5 3.5 14.5L50 59.5 37 67.5l3.5-14.5-11-9.5 14.5-1z" fill="#c9a24a"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Office of Administrative Records</span>
+          <span class="brand__tagline">Online Services</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#before-you-start">Before you start</a>
+        <a href="#help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Apply, file, and request records online</h1>
+        <p class="hero__lede">Start an application, submit forms, and request copies of your records without visiting an office in person.</p>
+        <form class="search" role="search" onsubmit="return false">
+          <label class="visually-hidden" for="service-search">Search services</label>
+          <input id="service-search" type="search" placeholder="Search services, e.g. &ldquo;change of address&rdquo;" autocomplete="off">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="account" id="account" aria-labelledby="account-title" hidden>
+        <div class="account__head">
+          <h2 id="account-title">Your records</h2>
+          <button type="button" class="account__withdraw" id="withdraw">Withdraw all applications</button>
+        </div>
+        <dl class="account__list" id="account-list"></dl>
+      </section>
+
+      <div class="alert" role="note">
+        <strong>Scheduled maintenance:</strong> Online services are unavailable on Sundays from 2:00 to 6:00 a.m., and on weekdays whenever Gary is at lunch. Gary's lunch is scheduled from 11:30 a.m. until he gets back.
+      </div>
+
+      <section class="services" id="services" aria-labelledby="services-title">
+        <div class="section-head">
+          <h2 id="services-title">Online services</h2>
+          <p class="section-head__count" id="service-count" aria-live="polite"></p>
+        </div>
+
+        <ul class="cards" id="cards">
+          <!-- To add a form: copy this <li>, point the link at the new page, and update the text. -->
+          <li class="card card--available">
+            <a class="card__link" href="form-27b-6.html">
+              <span class="card__form">Form 27B/6</span>
+              <h3 class="card__title">Application to Submit an Application</h3>
+              <p class="card__text">Required before filing any other application with the Office. Complete this form first to receive your applicant number.</p>
+              <dl class="card__meta">
+                <div><dt>Time to complete</dt><dd>About 10 minutes</dd></div>
+                <div><dt>Processing time</dt><dd>Varies</dd></div>
+              </dl>
+              <span class="card__action">Start application <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+
+          <li class="card card--available">
+            <a class="card__link" href="form-27b-7.html">
+              <span class="card__form">Form 27B/7</span>
+              <h3 class="card__title">Application (General)</h3>
+              <p class="card__text">The application itself. Submit this after your Application to Submit an Application has been received.</p>
+              <dl class="card__meta">
+                <div><dt>Requires</dt><dd>Form 27B/6</dd></div>
+                <div><dt>Time to complete</dt><dd>About 10 minutes</dd></div>
+              </dl>
+              <span class="card__action">Start application <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+
+          <li class="card card--available">
+            <a class="card__link" href="form-88c.html">
+              <span class="card__form">Form 88-C</span>
+              <h3 class="card__title">Report a Change of Address</h3>
+              <p class="card__text">Update the mailing address we have on file for correspondence and records.</p>
+              <dl class="card__meta">
+                <div><dt>Requires</dt><dd>Form 27B/6</dd></div>
+                <div><dt>Time to complete</dt><dd>About 8 minutes</dd></div>
+              </dl>
+              <span class="card__action">Report a change <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+
+          <li class="card card--unavailable">
+            <div class="card__body">
+              <span class="card__form">Form 12-R</span>
+              <h3 class="card__title">Request a Copy of Your Records</h3>
+              <p class="card__text">Request certified copies of applications and documents you have previously filed.</p>
+              <span class="card__status">Not yet available online</span>
+            </div>
+          </li>
+
+          <li class="card card--unavailable">
+            <div class="card__body">
+              <span class="card__form">Form 40-A</span>
+              <h3 class="card__title">Appeal a Decision</h3>
+              <p class="card__text">Ask for a review if your application was denied or returned incomplete.</p>
+              <span class="card__status">Not yet available online</span>
+            </div>
+          </li>
+        </ul>
+        <p class="no-results" id="no-results" hidden>No services match your search. Try a different word, or browse all services above.</p>
+      </section>
+
+      <section class="info" id="before-you-start" aria-labelledby="start-title">
+        <h2 id="start-title">Before you start</h2>
+        <ul class="checklist">
+          <li>Have your full legal name, mailing address, and a valid email address ready.</li>
+          <li>Set aside enough time to finish in one sitting. Applications cannot be saved and resumed.</li>
+          <li>Use a desktop or laptop computer if possible. Some fields work best with a mouse.</li>
+          <li>Read all terms and conditions before you agree to them.</li>
+        </ul>
+      </section>
+
+      <section class="info" id="help" aria-labelledby="help-title">
+        <h2 id="help-title">Need help?</h2>
+        <p>Answers to common questions about applications, processing times, and records requests are available in person at any regional office during business hours.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">Office of Administrative Records</p>
+      <p>Hours: Monday–Friday, 9:00 a.m.–4:30 p.m., closed for lunch 11:30 a.m.–1:30 p.m.</p>
+      <p>&copy; 2026 Office of Administrative Records. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="records.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
