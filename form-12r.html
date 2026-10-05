@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form 12-R | Office of Administrative Records</title>
+  <meta name="description" content="Request a Copy of Your Records. Records are released in accordance with our records release policy, which is under review.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html">
+        <svg class="brand__seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#1f3a5f"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width="3"/>
+          <circle cx="50" cy="50" r="31" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+          <path d="M50 29l6 13.5 14.5 1-11 9.5 3.5 14.5L50 59.5 37 67.5l3.5-14.5-11-9.5 14.5-1z" fill="#c9a24a"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Office of Administrative Records</span>
+          <span class="brand__tagline">Online Services</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#before-you-start">Before you start</a>
+        <a href="index.html#help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="form-page">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Online services</a></li>
+          <li aria-current="page">Form 12-R</li>
+        </ol>
+      </nav>
+      <div class="paper">
+        <header class="masthead">
+          <div class="stamp">Form 12-R</div>
+          <h1>Request a Copy of Your Records</h1>
+          <p class="sub">Office of Administrative Records · Rev. 40 (records release policy under review since Rev. 1)</p>
+          <p class="notice">The Office is committed to transparency. This form exists to protect that commitment from being tested.</p>
+        </header>
+
+        <section class="gate" id="gate" hidden>
+          <h2>No records found</h2>
+          <p>You don't have any records yet, so there's nothing to request a copy of. We'd love to keep it that way, but you can create some by submitting Form 27B/6.</p>
+          <a class="btn primary" href="form-27b-6.html">Start Form 27B/6</a>
+        </section>
+
+        <form id="form" novalidate autocomplete="off" hidden>
+          <!-- 1. ARCHIVE -->
+          <section class="field">
+            <label>1. Locate your file in the archive</label>
+            <p class="hint">Archive lighting is currently out of budget. Use the provided flashlight to find the box with your applicant number.</p>
+            <div class="archive" id="archive">
+              <div class="archive__boxes" id="archive-boxes"></div>
+              <div class="archive__dark" id="archive-dark" aria-hidden="true"></div>
+            </div>
+            <div class="archive__controls">
+              <span class="battery" aria-label="Flashlight battery"><span class="battery__level" id="battery-level"></span></span>
+              <span class="hint" id="battery-text">Battery: 100%</span>
+              <button type="button" class="btn small" id="wind-up">Wind up flashlight</button>
+            </div>
+            <p class="error" id="archive-error"></p>
+          </section>
+
+          <!-- 2. CARD CATALOG -->
+          <section class="field">
+            <label>2. Pull your index card</label>
+            <p class="hint">Your box contains a card catalog. Cards are filed by the applicant's favorite color, which we guessed.</p>
+            <div class="catalog" id="catalog">
+              <div class="catalog__card" id="catalog-card" aria-live="polite"></div>
+              <div class="catalog__controls">
+                <button type="button" class="btn small" id="card-prev">‹ Previous card</button>
+                <span class="hint" id="card-pos"></span>
+                <button type="button" class="btn small" id="card-next">Next card ›</button>
+              </div>
+              <div class="catalog__controls">
+                <button type="button" class="btn small primary" id="card-pull">Pull this card</button>
+                <button type="button" class="btn small" id="drawer-jiggle" hidden>Jiggle the drawer</button>
+              </div>
+            </div>
+            <p class="error" id="catalog-error"></p>
+          </section>
+
+          <!-- 3. SKETCH -->
+          <section class="field">
+            <label>3. Verify your identity</label>
+            <div class="camera" id="camera">
+              <button type="button" class="btn small" id="camera-btn">Hold ID up to camera</button>
+            </div>
+            <div class="sketch" id="sketch" hidden>
+              <p class="hint">Camera not found. We checked. Please build a police sketch of your own face instead.</p>
+              <div class="sketch__layout">
+                <div class="sketch__face" id="sketch-face" aria-label="Your police sketch"></div>
+                <div class="sketch__parts" id="sketch-parts"></div>
+              </div>
+              <button type="button" class="btn small" id="sketch-submit">Submit sketch to Identification</button>
+            </div>
+            <p class="error" id="sketch-error"></p>
+          </section>
+
+          <!-- 4. BACKDATED CONSENT -->
+          <section class="field">
+            <label>4. Consent to release (backdated)</label>
+            <p class="hint">Records may only be released with consent signed <strong>before</strong> you started this form, but no more than one minute before. Our Backdating Service can help.</p>
+            <div class="backdate">
+              <div class="backdate__row"><span>You started this form at</span> <strong id="started-at"></strong> <span class="hint" id="started-ago"></span></div>
+              <div class="backdate__row"><span>Your signature is dated</span> <strong class="backdate__sig" id="sig-time"></strong></div>
+              <div class="backdate__buttons" id="backdate-buttons"></div>
+              <p class="hint">Time keeps moving, and so does your signature date. We recommend hurrying.</p>
+              <button type="button" class="btn small primary" id="sign-retro">Sign retroactively</button>
+            </div>
+            <p class="error" id="backdate-error"></p>
+          </section>
+
+          <!-- 5. MAD LIBS -->
+          <section class="field">
+            <label>5. Reason for request</label>
+            <p class="hint">Reasons must be built from the Pre-Approved Word List. Click a blank, then a word. The word list reshuffles after every pick to discourage favoritism.</p>
+            <p class="madlib" id="madlib">
+              I need my records because
+              <button type="button" class="blank" data-blank="0">______</button>
+              and I promise to
+              <button type="button" class="blank" data-blank="1">______</button>
+              them
+              <button type="button" class="blank" data-blank="2">______</button>.
+            </p>
+            <div class="word-bank" id="word-bank"></div>
+            <p class="error" id="madlib-error"></p>
+          </section>
+
+          <!-- 6. TRIPLICATE -->
+          <section class="field">
+            <label>6. Requester details (in triplicate)</label>
+            <p class="hint">Fill in all three copies. They must match exactly, including any mistakes. The pink copy was printed upside down.</p>
+            <div class="copies" id="copies"></div>
+            <p class="error" id="copies-error"></p>
+          </section>
+
+          <!-- 7. COPIER -->
+          <section class="field">
+            <label>7. Prepare the copier</label>
+            <div class="copier">
+              <div class="copier__model">XEROGRAPHIC SYSTEMS 1987 · MODEL "BRENDA"</div>
+              <div class="gauge" aria-label="Copier temperature"><span class="gauge__fill" id="gauge-fill"></span></div>
+              <div class="copier__status" id="copier-status">Cold. Brenda is not ready.</div>
+              <button type="button" class="btn small" id="warm-up">Warm up</button>
+            </div>
+            <fieldset class="toner">
+              <legend>Toner level</legend>
+              <label class="check"><input type="radio" name="toner" value="3%"> <span>3%</span></label>
+              <label class="check"><input type="radio" name="toner" value="Barely"> <span>Barely</span></label>
+              <label class="check"><input type="radio" name="toner" value="Smudge"> <span>Smudge</span></label>
+              <label class="check"><input type="radio" name="toner" value="Vibes only"> <span>Vibes only</span></label>
+            </fieldset>
+            <p class="error" id="copier-error"></p>
+          </section>
+
+          <!-- 8. APPOINTMENT -->
+          <section class="field">
+            <label>8. Schedule a pickup</label>
+            <p class="hint">Records are released in person only. Select an available appointment.</p>
+            <div class="calendar" id="calendar"></div>
+            <div class="slot-confirm" id="slot-confirm" hidden>
+              <p><strong id="slot-picked"></strong></p>
+              <label class="check"><input type="checkbox" class="slot-check"> <span>I confirm I will be awake.</span></label>
+              <label class="check"><input type="checkbox" class="slot-check"> <span>I confirm I will not be late.</span></label>
+              <label class="check"><input type="checkbox" class="slot-check"> <span>I confirm I will not be early. (Early is the new late.)</span></label>
+            </div>
+            <p class="error" id="calendar-error"></p>
+          </section>
+
+          <!-- 9. CREDITS -->
+          <section class="field">
+            <label for="credits-input">9. Acknowledge the disclaimer</label>
+            <p class="hint">Type the disclaimer as it rolls by. It will not be shown again until it is.</p>
+            <div class="credits" id="credits"><div class="credits__roll" id="credits-roll"></div></div>
+            <input id="credits-input" type="text" spellcheck="false" placeholder="Start typing when the text appears">
+            <p class="hint" id="credits-match"></p>
+            <p class="error" id="credits-error"></p>
+          </section>
+
+          <!-- 10. SECURITY -->
+          <section class="field">
+            <label>10. Security check</label>
+            <p class="hint">Records requests require our enhanced verification. Please complete all six security levels.</p>
+            <ol class="levels" id="levels"></ol>
+            <div class="level-stage" id="level-stage"></div>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn big primary" id="submit-request">Submit request</button>
+          </div>
+          <p class="error" id="form-error"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">Office of Administrative Records</p>
+      <p>Hours: Monday–Friday, 9:00 a.m.–4:30 p.m., closed for lunch 11:30 a.m.–1:30 p.m.</p>
+      <p>&copy; 2026 Office of Administrative Records. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card modal-card--wide" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <div class="stamp">Form 12-R · Released</div>
+      <h2 id="modal-title">Your records</h2>
+      <p id="modal-text"></p>
+      <div class="redacted" id="redacted" aria-label="Your record, fully redacted"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="unredact">Request unredaction</button>
+        <a class="btn primary" href="index.html">Back to Online Services</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="records.js"></script>
+  <script src="shared.js"></script>
+  <script src="form-12r.js"></script>
+</body>
+</html>
