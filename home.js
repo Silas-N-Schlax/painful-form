@@ -59,6 +59,30 @@ function renderAccount() {
     ...(change ? [row("Form 88-C", `Mail forwarding to ${change.street}, ${change.city}`, `Old address honored "out of respect for tradition"`)] : []),
     row("Mailing address on file", change ? `${change.street}, ${change.city}` : applicant.mailTo || "Unknown"),
   );
+  renderFinalReview();
+}
+
+// The final review appears once every form is filed. See boss.js.
+function renderFinalReview() {
+  const boss = Records.boss;
+  const everything = Records.applicant && Records.application && Records.addressChange && Records.recordsRequest && Records.appeal;
+  if (boss?.defeatedAt) {
+    const mins = Math.floor((boss.elapsed || 0) / 60000);
+    const cert = row("Certificate", "Certified Survivor of the Office of Administrative Records",
+      `Defeated Gary on ${formatFiledDate(boss.defeatedAt)} after ${mins} minutes of final review. This certificate is not valid for anything.`);
+    cert.classList.add("account__row--certificate");
+    list.append(cert);
+    return;
+  }
+  if (!everything) return;
+  const wrap = row("Final review", "Required. Gary is waiting.");
+  const go = document.createElement("button");
+  go.type = "button";
+  go.className = "account__boss";
+  go.textContent = boss && boss.phase !== "intro" ? "Resume the final review" : "Face the final review";
+  go.addEventListener("click", () => window.openBoss?.());
+  wrap.querySelector("dd").append(go);
+  list.append(wrap);
 }
 
 // Withdrawal: Form 99-W. Exit interview, several "are you sure"s, then drag every record into the shredder.
@@ -290,6 +314,7 @@ el("wiggle").addEventListener("click", () => {
 function withdrawAll() {
   const applicant = Records.applicant;
   Records.clear();
+  window.resetBoss?.();
   el("withdraw-done").textContent = applicant
     ? `All records have been shredded. Applicant #${applicant.number.toLocaleString()} no longer exists. ${applicant.name} has been released. You are free to go, or to apply again.`
     : "All records have been shredded. You are free to go, or to apply again.";

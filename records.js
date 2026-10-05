@@ -25,6 +25,8 @@ const Records = (() => {
     set applicant(value) { update("applicant", value); },
     get application() { return load().application || null; },
     set application(value) { update("application", value); },
+    get boss() { return load().boss || null; },
+    set boss(value) { update("boss", value); },
     get appeal() { return load().appeal || null; },
     set appeal(value) { update("appeal", value); },
     get recordsRequest() { return load().recordsRequest || null; },
