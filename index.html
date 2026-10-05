@@ -153,6 +153,60 @@
     </div>
   </footer>
 
+  <div class="withdraw" id="withdraw-dialog" hidden>
+    <div class="withdraw__card" role="dialog" aria-modal="true" aria-labelledby="withdraw-title" tabindex="-1">
+      <p class="withdraw__form">Form 99-W</p>
+      <h2 id="withdraw-title">Withdrawal of All Applications</h2>
+
+      <!-- Step 1: exit interview -->
+      <div class="withdraw__step" id="withdraw-step-1">
+        <fieldset class="withdraw__reasons">
+          <legend>Before you go, why are you withdrawing?</legend>
+          <label><input type="radio" name="withdraw-reason" value="done"> I got what I needed</label>
+          <label><input type="radio" name="withdraw-reason" value="gary"> Gary</label>
+          <label><input type="radio" name="withdraw-reason" value="trapped"> I'd like to leave and was told this is how</label>
+          <label><input type="radio" name="withdraw-reason" value="reapply"> I want to start over and do it all again</label>
+        </fieldset>
+        <p class="withdraw__reply" id="withdraw-reply" aria-live="polite"></p>
+        <div class="withdraw__actions">
+          <button type="button" class="withdraw__btn withdraw__btn--primary" id="withdraw-next" disabled>Continue</button>
+          <button type="button" class="withdraw__btn" data-withdraw-cancel>Keep my records</button>
+        </div>
+      </div>
+
+      <!-- Step 2: are you sure? (several times) -->
+      <div class="withdraw__step" id="withdraw-step-2" hidden>
+        <p class="withdraw__question" id="confirm-question"></p>
+        <p class="withdraw__progress" id="confirm-progress"></p>
+        <div class="withdraw__actions withdraw__actions--confirm" id="confirm-buttons"></div>
+        <p class="withdraw__reply" id="confirm-reply" aria-live="polite"></p>
+        <div class="withdraw__actions">
+          <button type="button" class="withdraw__btn withdraw__btn--quiet" data-withdraw-cancel>Keep my records</button>
+        </div>
+      </div>
+
+      <!-- Step 3: the shredder -->
+      <div class="withdraw__step" id="withdraw-step-3" hidden>
+        <p>Drag each record into the shredder. Records must be shredded one at a time, by hand, for your security.</p>
+        <ul class="slips" id="slips"></ul>
+        <div class="shredder" id="shredder"><span class="shredder__mouth"></span><span class="shredder__label">Drop records here</span></div>
+        <p class="withdraw__reply" id="shred-status" aria-live="polite"></p>
+        <div class="withdraw__actions">
+          <button type="button" class="withdraw__btn withdraw__btn--primary" id="wiggle" hidden>Wiggle the shredder</button>
+          <button type="button" class="withdraw__btn withdraw__btn--quiet" data-withdraw-cancel>Keep my records</button>
+        </div>
+      </div>
+
+      <!-- Step 4: done -->
+      <div class="withdraw__step" id="withdraw-step-4" hidden>
+        <p class="withdraw__done" id="withdraw-done"></p>
+        <div class="withdraw__actions">
+          <button type="button" class="withdraw__btn withdraw__btn--primary" id="withdraw-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="records.js"></script>
   <script src="home.js"></script>
 </body>
