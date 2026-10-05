@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form 40-A | Office of Administrative Records</title>
+  <meta name="description" content="Appeal a Decision. All decisions are final, except the ones you appeal, which are also final.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="index.html">
+        <svg class="brand__seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#1f3a5f"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#c9a24a" stroke-width="3"/>
+          <circle cx="50" cy="50" r="31" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+          <path d="M50 29l6 13.5 14.5 1-11 9.5 3.5 14.5L50 59.5 37 67.5l3.5-14.5-11-9.5 14.5-1z" fill="#c9a24a"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Office of Administrative Records</span>
+          <span class="brand__tagline">Online Services</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#before-you-start">Before you start</a>
+        <a href="index.html#help">Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="form-page">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Online services</a></li>
+          <li aria-current="page">Form 40-A</li>
+        </ol>
+      </nav>
+      <div class="paper">
+        <header class="masthead">
+          <div class="stamp">Form 40-A</div>
+          <h1>Appeal a Decision</h1>
+          <p class="sub">Office of Administrative Records · Rev. 9 (appealed, upheld)</p>
+          <p class="notice">All decisions of the Office are final. Appeals are also final. This form exists for completeness.</p>
+        </header>
+
+        <section class="gate" id="gate" hidden>
+          <h2>No decision to appeal</h2>
+          <p>The Office hasn't made any decisions about you yet. Submit Form 27B/6 and we'll make one right away.</p>
+          <a class="btn primary" href="form-27b-6.html">Start Form 27B/6</a>
+        </section>
+
+        <form id="form" novalidate autocomplete="off" hidden>
+          <section class="decision" id="decision"></section>
+
+          <!-- 1. DEADLINE -->
+          <section class="field">
+            <label>1. Filing deadline</label>
+            <p class="hint">Appeals must be filed within 3 seconds of the decision. Your deadline has passed. You may request an extension.</p>
+            <div class="nest" id="nest"></div>
+            <p class="error" id="nest-error"></p>
+          </section>
+
+          <!-- 2. MAZE -->
+          <section class="field">
+            <label>2. Deliver your appeal to Room 40-A</label>
+            <p class="hint">Appeals must be hand-delivered. Room 40-A is located somewhere in the building. Our navigation system is from 1985.</p>
+            <div class="terminal" id="terminal">
+              <div class="terminal__bar">
+                <button type="button" class="terminal__dot terminal__dot--close" id="term-close" aria-label="Close window"><span aria-hidden="true">×</span></button>
+                <button type="button" class="terminal__dot terminal__dot--min" id="term-min" aria-label="Minimize window"><span aria-hidden="true">−</span></button>
+                <button type="button" class="terminal__dot terminal__dot--max" id="term-max" aria-label="Maximize window"><span aria-hidden="true">+</span></button>
+                <span class="terminal__title">OAR-DOS · APPEALS.EXE</span>
+              </div>
+              <div class="terminal__screen" id="term-log" aria-live="polite"></div>
+              <div class="terminal__prompt">
+                <label for="term-input">&gt;</label>
+                <input id="term-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="term-help">
+              </div>
+            </div>
+            <p class="hint" id="term-help">Type a command from the list and press Enter. Steps taken: <span id="room-steps">0</span></p>
+            <p class="error" id="maze-error"></p>
+          </section>
+
+          <!-- 3. AD -->
+          <section class="field">
+            <label>3. Mandatory informational video</label>
+            <p class="hint">Before filing an appeal, all applicants must watch a short message from our sponsor (us).</p>
+            <div class="ad" id="ad">
+              <button type="button" class="ad__screen" id="ad-screen">
+                <span class="ad__label">Ad</span>
+                <span class="ad__text" id="ad-text">▶ Play video</span>
+              </button>
+              <button type="button" class="ad__skip" id="ad-skip" disabled hidden>Skip ad in 5</button>
+            </div>
+            <p class="error" id="ad-error"></p>
+          </section>
+
+          <!-- 4. OATH -->
+          <section class="field">
+            <label>4. Swear an oath</label>
+            <p class="hint">Place your hand (cursor) on the rulebook and keep it there while the oath is read. The rulebook is on a cart. The cart has a wobbly wheel.</p>
+            <div class="oath" id="oath">
+              <div class="oath__book" id="oath-book">📕<span>Rulebook</span></div>
+              <button type="button" class="btn small primary oath__start" id="oath-start">Begin oath</button>
+            </div>
+            <p class="oath__text" id="oath-text"></p>
+            <p class="error" id="oath-error"></p>
+          </section>
+
+          <!-- 5. HAIKU -->
+          <section class="field">
+            <label>5. Statement of appeal</label>
+            <p class="hint">Statements must be submitted as a haiku (5, 7, 5 syllables) and include the word "appeal". Syllables are counted by our syllable clerk, whose decision is final.</p>
+            <div class="haiku" id="haiku"></div>
+            <p class="error" id="haiku-error"></p>
+          </section>
+
+          <!-- 6. OBJECTION -->
+          <section class="field">
+            <label for="argument">6. Argue your case</label>
+            <p class="hint">Make your argument in at least 30 words. Opposing counsel is present and will object as needed.</p>
+            <textarea id="argument" rows="5" spellcheck="false"></textarea>
+            <p class="hint">Words counted: <span id="arg-count">0</span>/30</p>
+            <div class="stricken" id="stricken" hidden><strong>Stricken from the record:</strong> <span id="stricken-list"></span></div>
+            <p class="error" id="argument-error"></p>
+          </section>
+
+          <!-- 7. CHAIN OF CUSTODY -->
+          <section class="field">
+            <label>7. Chain of custody</label>
+            <p class="hint">Your evidence must pass through every clerk in the correct order. Watch the order, then repeat it.</p>
+            <div class="clerks" id="clerks"></div>
+            <div class="row-buttons">
+              <button type="button" class="btn small primary" id="custody-start">Hand over evidence</button>
+              <span class="hint" id="custody-round"></span>
+            </div>
+            <p class="error" id="custody-error"></p>
+          </section>
+
+          <!-- 8. JURY -->
+          <section class="field">
+            <label>8. Jury selection</label>
+            <ul class="jury-rules">
+              <li>Select exactly 12 jurors.</li>
+              <li>No one who has had lunch with Gary.</li>
+              <li>No one who has filed an appeal before. They know too much.</li>
+              <li>No ducks.</li>
+              <li>No more than one fern.</li>
+              <li>At least one Kevin.</li>
+              <li>Each juror must be exactly one person.</li>
+            </ul>
+            <div class="jurors" id="jurors"></div>
+            <div class="row-buttons">
+              <button type="button" class="btn small primary" id="jury-swear">Swear in the jury</button>
+              <span class="hint" id="jury-count">0 selected</span>
+            </div>
+            <p class="error" id="jury-error"></p>
+          </section>
+
+          <!-- 9. ETCH-A-SKETCH -->
+          <section class="field">
+            <label>9. Signature</label>
+            <p class="hint">Sign using the Office-issued drawing toy. Hold a direction to draw.</p>
+            <div class="etch">
+              <canvas class="etch__screen" id="etch" width="320" height="170" aria-label="Signature drawing area"></canvas>
+              <div class="etch__knobs">
+                <button type="button" class="etch__knob" data-dir="left" aria-label="Draw left">◀</button>
+                <button type="button" class="etch__knob" data-dir="up" aria-label="Draw up">▲</button>
+                <button type="button" class="etch__knob" data-dir="down" aria-label="Draw down">▼</button>
+                <button type="button" class="etch__knob" data-dir="right" aria-label="Draw right">▶</button>
+              </div>
+            </div>
+            <div class="row-buttons">
+              <button type="button" class="btn small" id="etch-shake">Shake to erase</button>
+              <button type="button" class="btn small primary" id="etch-submit">Submit signature</button>
+            </div>
+            <p class="error" id="etch-error"></p>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn big primary" id="submit-appeal">File appeal</button>
+          </div>
+          <p class="error" id="form-error"></p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">Office of Administrative Records</p>
+      <p>Hours: Monday–Friday, 9:00 a.m.–4:30 p.m., closed for lunch 11:30 a.m.–1:30 p.m.</p>
+      <p>&copy; 2026 Office of Administrative Records. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <div class="stamp">Form 40-A · Hearing</div>
+      <h2 id="modal-title">Your hearing</h2>
+      <div class="coin" id="coin" aria-hidden="true">🪙</div>
+      <p id="modal-text" aria-live="polite"></p>
+      <div class="modal-actions" id="hearing-actions" hidden>
+        <a class="btn primary" href="form-40a.html">Appeal this decision</a>
+        <a class="btn" href="index.html">Back to Online Services</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="records.js"></script>
+  <script src="shared.js"></script>
+  <script src="form-40a.js"></script>
+</body>
+</html>
