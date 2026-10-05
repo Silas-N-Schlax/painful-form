@@ -93,13 +93,95 @@ $("nest").append(buildNest(0));
 /* ---------- 2. MAZE: a 1985 text adventure. Type your way to Room 40-A. ---------- */
 const goodDoor = String(1 + Math.floor(Math.random() * 5));
 // choices: [what you can type, where it goes]
+// choices: [what you type, where it goes, optional message]. "where" may be a function; messages may be too.
+let lineNo = 47;
+let caller = 400;
+let fernWater = 0;
 const rooms = {
   lobby: {
-    text: "YOU ARE IN THE LOBBY. A SIGN READS 'APPEALS ->' BUT THE SIGN IS UPSIDE DOWN. THERE IS A FRONT DESK, A HALLWAY, AND A STAIRCASE GOING DOWN.",
-    choices: [["SIGN", "closet"], ["HALLWAY", "hall"], ["DESK", "desk"], ["STAIRS", "basement"]],
+    text: "YOU ARE IN THE LOBBY. A SIGN READS 'APPEALS ->' BUT THE SIGN IS UPSIDE DOWN. THERE IS A FRONT DESK, A HALLWAY, A STAIRCASE, A VENDING MACHINE, A FERN, A BENCH, A RACK OF BROCHURES, A MAP, AN INFORMATION KIOSK, AND A VERY LONG LINE.",
+    choices: [["SIGN", "closet"], ["HALLWAY", "hall"], ["DESK", "deskClerk"], ["STAIRS", "stairwell"], ["VENDING", "vending"], ["FERN", "fern"],
+      ["BENCH", "bench"], ["BROCHURE", "brochures"], ["MAP", "map"], ["KIOSK", "kiosk"], ["LINE", "line"]],
   },
   closet: { dead: "YOU FOLLOW THE SIGN INTO A SUPPLY CLOSET. IT CONTAINS 4,000 COPIES OF FORM 27B/6 AND ONE SOCK. YOU HAVE DIED OF PAPERWORK." },
+
+  // the front desk
+  deskClerk: {
+    text: "THE FRONT DESK. THE CLERK IS ON THE PHONE AND HOLDS UP ONE FINGER.",
+    choices: [["WAIT", "deskWait", "YOU WAIT. THE CLERK HOLDS UP A SECOND FINGER."],
+      ["BELL", "deskClerk", "YOU RING THE BELL. THE BELL IS DECORATIVE. THE CLERK HOLDS UP A THIRD FINGER."],
+      ["ASK", "desk"], ["BACK", "lobby"]],
+  },
+  deskWait: {
+    text: "THE CLERK HANGS UP, LOOKS DIRECTLY AT YOU, AND PICKS THE PHONE BACK UP.",
+    choices: [["ASK", "desk"], ["COUGH", "deskWait", "YOU COUGH POLITELY. THE CLERK OFFERS YOU A COUGH DROP WITHOUT LOOKING UP."], ["BACK", "lobby"]],
+  },
   desk: { dead: "'APPEALS? THAT'S ON THE THIRD FLOOR.' THE BUILDING HAS TWO FLOORS. YOU HAVE DIED OF CONFUSION." },
+
+  // lobby distractions
+  vending: {
+    text: "A VENDING MACHINE. EVERYTHING IS SOLD OUT EXCEPT B7, WHICH IS ALSO SOLD OUT.",
+    choices: [["B7", "vending", "YOU SELECT B7. THE MACHINE WHIRS, THEN DISPLAYS 'SOLD OUT'. IT KEEPS YOUR IMAGINARY DOLLAR."],
+      ["SHAKE", "vending", "YOU SHAKE THE MACHINE. A FORM 27B/6 FALLS OUT. YOU PUT IT BACK."],
+      ["KICK", "vended"], ["BACK", "lobby"]],
+  },
+  vended: { dead: "YOU KICK THE MACHINE. THE MACHINE KICKS BACK. YOU HAVE DIED OF VENDING." },
+  fern: {
+    text: "THE LOBBY FERN. IT MIGHT BE GERALD. IT SEEMS TO KNOW SOMETHING.",
+    choices: [["TALK", "fern", "YOU ASK THE FERN FOR DIRECTIONS. THE FERN SAYS NOTHING. IT IS A FERN."],
+      ["WATER", "fern", () => (++fernWater >= 3 ? "YOU WATER THE FERN AGAIN. IT IS NOW A SWAMP. A CLERK GLARES AT YOU." : "YOU WATER THE FERN. IT LOOKS GRATEFUL AND SLIGHTLY TALLER.")],
+      ["LISTEN", "fern", "IF YOU LISTEN VERY CLOSELY, THE FERN SEEMS TO WHISPER 'STAIRS'. OR IT'S THE AIR CONDITIONING."],
+      ["BACK", "lobby"]],
+  },
+  bench: {
+    text: "A WOODEN BENCH WITH A BRASS PLAQUE.",
+    choices: [["SIT", "bench", "YOU SIT. A CLOCK TICKS. NOTHING HAPPENS, BUT OFFICIALLY."],
+      ["READ PLAQUE", "bench", "THE PLAQUE READS: 'IN MEMORY OF EVERYONE WHO WAITED HERE. YOU ARE NOT FORGOTTEN. YOU ARE STILL WAITING.'"],
+      ["NAP", "napped"], ["BACK", "lobby"]],
+  },
+  napped: { dead: "YOU NAP ON THE BENCH. YOU WAKE UP IN 1987. YOUR APPEAL IS STILL PENDING. YOU HAVE DIED OF NAPPING." },
+  brochures: {
+    text: "A RACK OF BROCHURES: 'SO YOU'VE BEEN DENIED', 'FORMS AND YOU', AND 'WHERE IS ROOM 40-A?'",
+    choices: [["DENIED", "brochures", "'SO YOU'VE BEEN DENIED' IS A SINGLE PAGE THAT SAYS 'YES.'"],
+      ["FORMS", "brochures", "'FORMS AND YOU' IS FORM 27B/6, FOLDED INTO A BROCHURE. IT IS ALREADY FILLED OUT. BY KEVIN."],
+      ["WHERE", "brochures", "'WHERE IS ROOM 40-A?' IS 12 PAGES LONG. EVERY PAGE SAYS 'ASK AT THE FRONT DESK.'"],
+      ["TAKE ONE", "brochures", "YOU TAKE A BROCHURE. INVENTORY: 1 BROCHURE. IT DOES NOTHING. IT WILL ALWAYS DO NOTHING."],
+      ["BACK", "lobby"]],
+  },
+  map: {
+    text: "A MAP OF THE BUILDING WITH A RED DOT: 'YOU ARE HERE.' ON CLOSER INSPECTION, IT IS A MAP OF A DIFFERENT BUILDING, IN OHIO.",
+    choices: [["STUDY", "map", "YOU STUDY THE MAP CAREFULLY. YOU NOW KNOW WHERE THE RESTROOMS ARE IN A BUILDING IN OHIO."],
+      ["FIND 40-A", "map", "ROOM 40-A IS NOT ON THE MAP. NEITHER IS THE LOBBY YOU ARE STANDING IN."], ["BACK", "lobby"]],
+  },
+  kiosk: {
+    text: "AN INFORMATION KIOSK. 'PRESS 1 FOR APPEALS. PRESS 2 FOR EVERYTHING ELSE. PRESS 0 FOR A HUMAN.'",
+    choices: [["1", "kioskAppeals"], ["2", "kiosk", "'EVERYTHING ELSE IS NOT AVAILABLE AT THIS KIOSK. GOODBYE.' THE KIOSK REBOOTS."],
+      ["0", "kioskHold"], ["BACK", "lobby"]],
+  },
+  kioskAppeals: {
+    text: "APPEALS MENU. 'PRESS 1 TO HEAR THESE OPTIONS AGAIN. PRESS 9 TO RETURN TO THE PREVIOUS MENU.'",
+    choices: [["1", "kioskAppeals", "'APPEALS MENU. PRESS 1 TO HEAR THESE OPTIONS AGAIN. PRESS 9 TO RETURN TO THE PREVIOUS MENU.'"],
+      ["9", "kiosk"], ["BACK", "lobby"]],
+  },
+  kioskHold: {
+    text: () => `HOLD MUSIC PLAYS. IT IS A SMOOTH JAZZ VERSION OF THE NUMBER 4. 'YOUR CALL IS IMPORTANT TO US. YOU ARE CALLER NUMBER ${caller}.'`,
+    choices: [["WAIT", "kioskHold", () => `YOU WAIT. THE SAXOPHONE SOLO BEGINS. YOU ARE NOW CALLER NUMBER ${++caller}.`],
+      ["HANG UP", "lobby"]],
+  },
+  line: {
+    text: () => `THE APPEALS LINE. YOU ARE NUMBER ${lineNo} IN LINE. THE PERSON AHEAD OF YOU HAS BEEN HERE SINCE TUESDAY.`,
+    choices: [["STEP FORWARD", () => (lineNo <= 2 ? "lineFront" : "line"), () => {
+      const moved = Math.random() < 0.25 ? -1 : 1 + Math.floor(Math.random() * 3);
+      lineNo = Math.max(2, lineNo - moved);
+      return moved < 0 ? `SOMEONE CUTS IN FRONT OF YOU. 'I'M WITH HIM.' YOU ARE NOW NUMBER ${lineNo}.` : `YOU SHUFFLE FORWARD. YOU ARE NOW NUMBER ${lineNo}.`;
+    }], ["LEAVE", "lobby"]],
+  },
+  lineFront: {
+    dead: "YOU REACH THE FRONT. 'THIS IS THE LINE TO GET IN LINE FOR APPEALS. PLEASE GET IN LINE.' YOU HAVE DIED OF QUEUEING.",
+    onDie: () => { lineNo = 47; },
+  },
+
+  // the hallway route
   hall: {
     text: "A LONG HALLWAY. A SIGN SAYS 'APPEALS: BACK THE WAY YOU CAME.' THERE IS A RESTROOM AND AN ELEVATOR.",
     choices: [["BACK", "lobby"], ["RESTROOM", "restroom"], ["ELEVATOR", "elevator"]],
@@ -110,6 +192,13 @@ const rooms = {
     choices: [["LOBBY", "lobby"], ["PRESS ALL BUTTONS", "basement"], ["WAIT", "waiting"]],
   },
   waiting: { dead: "THE ELEVATOR THINKS ABOUT IT FOR A WHILE. YOU HAVE DIED OF WAITING. (THE ELEVATOR OPENS ONTO THE LOBBY.)" },
+
+  // the real route
+  stairwell: {
+    text: "THE STAIRWELL. ONE SIGN SAYS 'APPEALS: UP'. ANOTHER SAYS 'APPEALS: DOWN'. A THIRD SAYS 'PLEASE STOP READING SIGNS.'",
+    choices: [["UP", "roof"], ["DOWN", "basement"], ["READ SIGNS", "stairwell", "YOU READ THE SIGNS AGAIN. THE THIRD SIGN IS DISAPPOINTED IN YOU."], ["BACK", "lobby"]],
+  },
+  roof: { dead: "THE ROOF. IT IS LOVELY UP HERE. YOU CAN SEE TOAD SUCK, ARKANSAS. YOU HAVE DIED OF FRESH AIR." },
   basement: {
     text: "THE BASEMENT. IT SMELLS LIKE OLD PAPER AND OLDER LUNCH. THREE DOORS ARE MARKED: 'DO NOT ENTER', 'APPEALS (TEMPORARY)', AND 'GARY'.",
     choices: [["APPEALS", "broom"], ["GARY", "gary"], ["DO NOT ENTER", "doors"]],
@@ -142,7 +231,7 @@ function termPrint(text, kind = "") {
 function describe(id) {
   currentRoom = id;
   const room = rooms[id];
-  termPrint(room.text);
+  termPrint(typeof room.text === "function" ? room.text() : room.text);
   if (id === "found") {
     done.maze = true;
     termInput.disabled = true;
@@ -150,6 +239,9 @@ function describe(id) {
     ok($("maze-error"), "✓ Appeal delivered to Room 40-A.");
     return;
   }
+  promptChoices(room);
+}
+function promptChoices(room) {
   termPrint(`YOU MAY: ${room.choices.map(([cmd]) => cmd).join(", ")}`, "choices");
   termPrint("WHAT IS YOUR CHOICE?", "ask");
 }
@@ -175,14 +267,20 @@ termInput.addEventListener("keydown", (e) => {
   }
   steps++;
   $("room-steps").textContent = steps;
-  const next = rooms[match[1]];
+  const [, dest, message] = match;
+  if (message) termPrint(typeof message === "function" ? message() : message);
+  const nextId = typeof dest === "function" ? dest() : dest;
+  const next = rooms[nextId];
   if (next.dead) {
     termPrint(next.dead, "error");
+    next.onDie?.();
     termPrint("YOU RESPAWN IN THE LOBBY. THE OFFICE THANKS YOU FOR YOUR PERSISTENCE.");
     describe("lobby");
     return;
   }
-  describe(match[1]);
+  // staying in the same room just repeats the options, not the whole description
+  if (nextId === currentRoom && message) promptChoices(next);
+  else describe(nextId);
 });
 termPrint("OAR-DOS v1.0  (C) 1985 OFFICE OF ADMINISTRATIVE RECORDS");
 termPrint("LOADING APPEALS.EXE ........ OK");
