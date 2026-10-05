@@ -54,6 +54,7 @@ function renderAccount() {
     row("Applicant", `${applicant.name}, #${applicant.number.toLocaleString()}`),
     row("Form 27B/6", `Filed ${formatFiledDate(applicant.filedAt)}`, `Status: Pending (year ${yearsIn} of 84–97)`),
     ...(application ? [row("Form 27B/7", `Filed ${formatFiledDate(application.filedAt)}`, application.status)] : []),
+    ...(Records.appeal ? [row("Form 40-A", `Filed ${formatFiledDate(Records.appeal.filedAt)}`, `Appeal of decision ${Records.appeal.decision}: ${Records.appeal.outcome}`)] : []),
     ...(Records.recordsRequest ? [row("Form 12-R", `Filed ${formatFiledDate(Records.recordsRequest.filedAt)}`, `Status: ${Records.recordsRequest.status}. Pickup ${Records.recordsRequest.pickup}`)] : []),
     ...(change ? [row("Form 88-C", `Mail forwarding to ${change.street}, ${change.city}`, `Old address honored "out of respect for tradition"`)] : []),
     row("Mailing address on file", change ? `${change.street}, ${change.city}` : applicant.mailTo || "Unknown"),
@@ -166,6 +167,7 @@ function startShredding() {
     Records.application && `Form 27B/7: Application (General), case #${Records.application.caseNumber}`,
     Records.addressChange && `Form 88-C: Change of Address to ${Records.addressChange.street}, ${Records.addressChange.city}`,
     Records.recordsRequest && "Form 12-R: Copy of Your Records (fully redacted, so this is mostly ink)",
+    Records.appeal && `Form 40-A: Appeal of decision ${Records.appeal.decision} (denied, appropriately)`,
     "Your lunch (left unattended, property of the Office per Form 27B/6, clause 3)",
   ].filter(Boolean);
   el("slips").replaceChildren(...slips.map(makeSlip));
