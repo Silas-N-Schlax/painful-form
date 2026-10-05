@@ -93,127 +93,117 @@ $("nest").append(buildNest(0));
 /* ---------- 2. MAZE: a 1985 text adventure. Type your way to Room 40-A. ---------- */
 const goodDoor = String(1 + Math.floor(Math.random() * 5));
 // choices: [what you can type, where it goes]
-// choices: [what you type, where it goes, optional message]. "where" may be a function; messages may be too.
-let lineNo = 47;
-let caller = 400;
-let fernWater = 0;
+// choices: [what you type, where it goes, optional message]. Every wrong path goes a few rooms deep before it kills you.
 const rooms = {
   lobby: {
-    text: "YOU ARE IN THE LOBBY. A SIGN READS 'APPEALS ->' BUT THE SIGN IS UPSIDE DOWN. THERE IS A FRONT DESK, A HALLWAY, A STAIRCASE, A VENDING MACHINE, A FERN, A BENCH, A RACK OF BROCHURES, A MAP, AN INFORMATION KIOSK, AND A VERY LONG LINE.",
-    choices: [["SIGN", "closet"], ["HALLWAY", "hall"], ["DESK", "deskClerk"], ["STAIRS", "stairwell"], ["VENDING", "vending"], ["FERN", "fern"],
-      ["BENCH", "bench"], ["BROCHURE", "brochures"], ["MAP", "map"], ["KIOSK", "kiosk"], ["LINE", "line"]],
+    text: "YOU ARE IN THE LOBBY. A SIGN READS 'APPEALS ->' BUT THE SIGN IS UPSIDE DOWN. THERE IS A FRONT DESK, A HALLWAY, AND A STAIRCASE GOING DOWN.",
+    choices: [["SIGN", "sign1"], ["HALLWAY", "hall"], ["DESK", "deskClerk"], ["STAIRS", "stairwell"]],
   },
-  closet: { dead: "YOU FOLLOW THE SIGN INTO A SUPPLY CLOSET. IT CONTAINS 4,000 COPIES OF FORM 27B/6 AND ONE SOCK. YOU HAVE DIED OF PAPERWORK." },
 
-  // the front desk
+  // SIGN: follow the signs, which lead to more signs
+  sign1: {
+    text: "YOU FOLLOW THE SIGN TO A SECOND SIGN. IT ALSO SAYS 'APPEALS ->'. IT IS ALSO UPSIDE DOWN.",
+    choices: [["FOLLOW", "sign2"], ["FLIP SIGN", "sign1", "YOU FLIP THE SIGN RIGHT SIDE UP. IT NOW POINTS AT THE CEILING. YOU FLIP IT BACK."], ["BACK", "lobby"]],
+  },
+  sign2: {
+    text: "A THIRD SIGN. THIS ONE IS RIGHT SIDE UP. IT SAYS 'YOU'RE GETTING WARMER.' THERE IS A DOOR MARKED 'SUPPLIES'.",
+    choices: [["SUPPLIES", "closet"], ["KEEP FOLLOWING", "sign2", "THERE ARE NO MORE SIGNS. THE THIRD SIGN SEEMS SMUG ABOUT IT."], ["BACK", "lobby"]],
+  },
+  closet: {
+    text: "A SUPPLY CLOSET. IT CONTAINS 4,000 COPIES OF FORM 27B/6, A STAPLER, AND ONE SOCK.",
+    choices: [["READ FORMS", "readForms"], ["STAPLER", "stapler"], ["SOCK", "sock"], ["BACK", "lobby"]],
+  },
+  readForms: { dead: "YOU READ ALL 4,000 COPIES OF FORM 27B/6 TO SEE IF ANY ARE DIFFERENT. NONE ARE. IT TAKES SEVENTEEN YEARS. YOU HAVE DIED OF PAPERWORK (AND OLD AGE)." },
+  stapler: { dead: "YOU PICK UP THE STAPLER. IT IS RED. A MAN APPEARS AND SAYS 'THAT'S MY STAPLER.' HE WILL NOT LEAVE. YOU HAVE DIED OF HIM NOT LEAVING." },
+  sock: { dead: "YOU TAKE THE SOCK. IT WAS GARY'S. GARY HAS BEEN LOOKING FOR IT SINCE 2003. HE WAS NOT WEARING THE OTHER ONE EITHER. YOU HAVE DIED OF GARY." },
+
+  // DESK: the clerk is busy
   deskClerk: {
     text: "THE FRONT DESK. THE CLERK IS ON THE PHONE AND HOLDS UP ONE FINGER.",
-    choices: [["WAIT", "deskWait", "YOU WAIT. THE CLERK HOLDS UP A SECOND FINGER."],
-      ["BELL", "deskClerk", "YOU RING THE BELL. THE BELL IS DECORATIVE. THE CLERK HOLDS UP A THIRD FINGER."],
-      ["ASK", "desk"], ["BACK", "lobby"]],
+    choices: [["WAIT", "deskWait", "YOU WAIT. THE CLERK HOLDS UP A SECOND FINGER. IT IS UNCLEAR WHAT THIS MEANS."],
+      ["BELL", "deskClerk", "YOU RING THE BELL. THE BELL IS DECORATIVE. THE CLERK HOLDS UP A THIRD FINGER, WHICH IS LESS FRIENDLY."],
+      ["ASK", "deskNumber"], ["BACK", "lobby"]],
   },
   deskWait: {
-    text: "THE CLERK HANGS UP, LOOKS DIRECTLY AT YOU, AND PICKS THE PHONE BACK UP.",
-    choices: [["ASK", "desk"], ["COUGH", "deskWait", "YOU COUGH POLITELY. THE CLERK OFFERS YOU A COUGH DROP WITHOUT LOOKING UP."], ["BACK", "lobby"]],
+    text: "THE CLERK HANGS UP, LOOKS DIRECTLY INTO YOUR EYES, AND PICKS THE PHONE BACK UP.",
+    choices: [["WAVE", "deskFriend", "YOU WAVE. THE CLERK WAVES BACK. YOU ARE NOW FRIENDS. THIS CHANGES NOTHING."],
+      ["COUGH", "deskWait", "YOU COUGH POLITELY. THE CLERK SLIDES YOU A COUGH DROP WITHOUT LOOKING UP."], ["BACK", "lobby"]],
   },
-  desk: { dead: "'APPEALS? THAT'S ON THE THIRD FLOOR.' THE BUILDING HAS TWO FLOORS. YOU HAVE DIED OF CONFUSION." },
+  deskFriend: {
+    text: "'SINCE WE'RE FRIENDS,' THE CLERK WHISPERS, 'APPEALS IS ON THE THIRD FLOOR. TAKE THE ELEVATOR.'",
+    choices: [["THIRD FLOOR", "thirdFloor"], ["ELEVATOR", "elevator"], ["BACK", "lobby"]],
+  },
+  thirdFloor: { dead: "YOU LOOK FOR THE THIRD FLOOR. THE BUILDING HAS TWO FLOORS. YOU WALK CONFIDENTLY INTO THE WALL WHERE IT SHOULD BE. YOU HAVE DIED OF ARCHITECTURE." },
+  deskNumber: {
+    text: "'TAKE A NUMBER.' THE CLERK HANDS YOU A TICKET: 4,000. THE SIGN ABOVE THE DESK SAYS 'NOW SERVING: 3'.",
+    choices: [["WAIT", "deskForever"], ["COMPLAIN", "deskComplain"], ["BACK", "lobby"]],
+  },
+  deskForever: { dead: "YOU WAIT FOR NUMBER 4,000. NOW SERVING: 4. YOUR HAIR GROWS PAST YOUR KNEES. NOW SERVING: 5. YOU HAVE DIED OF CUSTOMER SERVICE." },
+  deskComplain: {
+    text: "'COMPLAINTS ARE FILED ON FORM 40-A.' YOU REALIZE YOU ARE CURRENTLY FILLING OUT FORM 40-A.",
+    choices: [["FILE COMPLAINT", "recursion"], ["BACK", "lobby"]],
+  },
+  recursion: { dead: "YOU FILE A COMPLAINT ABOUT FORM 40-A, ON FORM 40-A, INSIDE FORM 40-A. REALITY FOLDS IN HALF. YOU HAVE DIED OF RECURSION." },
 
-  // lobby distractions
-  vending: {
-    text: "A VENDING MACHINE. EVERYTHING IS SOLD OUT EXCEPT B7, WHICH IS ALSO SOLD OUT.",
-    choices: [["B7", "vending", "YOU SELECT B7. THE MACHINE WHIRS, THEN DISPLAYS 'SOLD OUT'. IT KEEPS YOUR IMAGINARY DOLLAR."],
-      ["SHAKE", "vending", "YOU SHAKE THE MACHINE. A FORM 27B/6 FALLS OUT. YOU PUT IT BACK."],
-      ["KICK", "vended"], ["BACK", "lobby"]],
-  },
-  vended: { dead: "YOU KICK THE MACHINE. THE MACHINE KICKS BACK. YOU HAVE DIED OF VENDING." },
-  fern: {
-    text: "THE LOBBY FERN. IT MIGHT BE GERALD. IT SEEMS TO KNOW SOMETHING.",
-    choices: [["TALK", "fern", "YOU ASK THE FERN FOR DIRECTIONS. THE FERN SAYS NOTHING. IT IS A FERN."],
-      ["WATER", "fern", () => (++fernWater >= 3 ? "YOU WATER THE FERN AGAIN. IT IS NOW A SWAMP. A CLERK GLARES AT YOU." : "YOU WATER THE FERN. IT LOOKS GRATEFUL AND SLIGHTLY TALLER.")],
-      ["LISTEN", "fern", "IF YOU LISTEN VERY CLOSELY, THE FERN SEEMS TO WHISPER 'STAIRS'. OR IT'S THE AIR CONDITIONING."],
-      ["BACK", "lobby"]],
-  },
-  bench: {
-    text: "A WOODEN BENCH WITH A BRASS PLAQUE.",
-    choices: [["SIT", "bench", "YOU SIT. A CLOCK TICKS. NOTHING HAPPENS, BUT OFFICIALLY."],
-      ["READ PLAQUE", "bench", "THE PLAQUE READS: 'IN MEMORY OF EVERYONE WHO WAITED HERE. YOU ARE NOT FORGOTTEN. YOU ARE STILL WAITING.'"],
-      ["NAP", "napped"], ["BACK", "lobby"]],
-  },
-  napped: { dead: "YOU NAP ON THE BENCH. YOU WAKE UP IN 1987. YOUR APPEAL IS STILL PENDING. YOU HAVE DIED OF NAPPING." },
-  brochures: {
-    text: "A RACK OF BROCHURES: 'SO YOU'VE BEEN DENIED', 'FORMS AND YOU', AND 'WHERE IS ROOM 40-A?'",
-    choices: [["DENIED", "brochures", "'SO YOU'VE BEEN DENIED' IS A SINGLE PAGE THAT SAYS 'YES.'"],
-      ["FORMS", "brochures", "'FORMS AND YOU' IS FORM 27B/6, FOLDED INTO A BROCHURE. IT IS ALREADY FILLED OUT. BY KEVIN."],
-      ["WHERE", "brochures", "'WHERE IS ROOM 40-A?' IS 12 PAGES LONG. EVERY PAGE SAYS 'ASK AT THE FRONT DESK.'"],
-      ["TAKE ONE", "brochures", "YOU TAKE A BROCHURE. INVENTORY: 1 BROCHURE. IT DOES NOTHING. IT WILL ALWAYS DO NOTHING."],
-      ["BACK", "lobby"]],
-  },
-  map: {
-    text: "A MAP OF THE BUILDING WITH A RED DOT: 'YOU ARE HERE.' ON CLOSER INSPECTION, IT IS A MAP OF A DIFFERENT BUILDING, IN OHIO.",
-    choices: [["STUDY", "map", "YOU STUDY THE MAP CAREFULLY. YOU NOW KNOW WHERE THE RESTROOMS ARE IN A BUILDING IN OHIO."],
-      ["FIND 40-A", "map", "ROOM 40-A IS NOT ON THE MAP. NEITHER IS THE LOBBY YOU ARE STANDING IN."], ["BACK", "lobby"]],
-  },
-  kiosk: {
-    text: "AN INFORMATION KIOSK. 'PRESS 1 FOR APPEALS. PRESS 2 FOR EVERYTHING ELSE. PRESS 0 FOR A HUMAN.'",
-    choices: [["1", "kioskAppeals"], ["2", "kiosk", "'EVERYTHING ELSE IS NOT AVAILABLE AT THIS KIOSK. GOODBYE.' THE KIOSK REBOOTS."],
-      ["0", "kioskHold"], ["BACK", "lobby"]],
-  },
-  kioskAppeals: {
-    text: "APPEALS MENU. 'PRESS 1 TO HEAR THESE OPTIONS AGAIN. PRESS 9 TO RETURN TO THE PREVIOUS MENU.'",
-    choices: [["1", "kioskAppeals", "'APPEALS MENU. PRESS 1 TO HEAR THESE OPTIONS AGAIN. PRESS 9 TO RETURN TO THE PREVIOUS MENU.'"],
-      ["9", "kiosk"], ["BACK", "lobby"]],
-  },
-  kioskHold: {
-    text: () => `HOLD MUSIC PLAYS. IT IS A SMOOTH JAZZ VERSION OF THE NUMBER 4. 'YOUR CALL IS IMPORTANT TO US. YOU ARE CALLER NUMBER ${caller}.'`,
-    choices: [["WAIT", "kioskHold", () => `YOU WAIT. THE SAXOPHONE SOLO BEGINS. YOU ARE NOW CALLER NUMBER ${++caller}.`],
-      ["HANG UP", "lobby"]],
-  },
-  line: {
-    text: () => `THE APPEALS LINE. YOU ARE NUMBER ${lineNo} IN LINE. THE PERSON AHEAD OF YOU HAS BEEN HERE SINCE TUESDAY.`,
-    choices: [["STEP FORWARD", () => (lineNo <= 2 ? "lineFront" : "line"), () => {
-      const moved = Math.random() < 0.25 ? -1 : 1 + Math.floor(Math.random() * 3);
-      lineNo = Math.max(2, lineNo - moved);
-      return moved < 0 ? `SOMEONE CUTS IN FRONT OF YOU. 'I'M WITH HIM.' YOU ARE NOW NUMBER ${lineNo}.` : `YOU SHUFFLE FORWARD. YOU ARE NOW NUMBER ${lineNo}.`;
-    }], ["LEAVE", "lobby"]],
-  },
-  lineFront: {
-    dead: "YOU REACH THE FRONT. 'THIS IS THE LINE TO GET IN LINE FOR APPEALS. PLEASE GET IN LINE.' YOU HAVE DIED OF QUEUEING.",
-    onDie: () => { lineNo = 47; },
-  },
-
-  // the hallway route
+  // HALLWAY: restrooms, break rooms, and an elevator with opinions
   hall: {
     text: "A LONG HALLWAY. A SIGN SAYS 'APPEALS: BACK THE WAY YOU CAME.' THERE IS A RESTROOM AND AN ELEVATOR.",
-    choices: [["BACK", "lobby"], ["RESTROOM", "restroom"], ["ELEVATOR", "elevator"]],
+    choices: [["RESTROOM", "restroom"], ["ELEVATOR", "elevator"], ["BACK", "lobby"]],
   },
-  restroom: { dead: "THE RESTROOM HAS BEEN OUT OF ORDER SINCE 1998. A SIGN SAYS 'APPEALS NOT ACCEPTED HERE.' YOU HAVE DIED OF DISAPPOINTMENT." },
+  restroom: {
+    text: "THE RESTROOM HAS BEEN OUT OF ORDER SINCE 1998. THERE IS A SECOND DOOR MARKED 'STAFF ONLY'.",
+    choices: [["STAFF ONLY", "breakRoom"], ["WASH HANDS", "restroom", "THE SINK DISPENSES ONE DROP OF WATER. IT IS WARM. YOU DON'T ASK WHY."], ["BACK", "lobby"]],
+  },
+  breakRoom: {
+    text: "THE STAFF BREAK ROOM. THERE IS A FRIDGE, A MICROWAVE, AND A NOTE: 'GARY: DO NOT TOUCH MY LUNCH. — GARY'.",
+    choices: [["FRIDGE", "fridge"], ["MICROWAVE", "microwave"], ["BACK", "lobby"]],
+  },
+  fridge: { dead: "YOU OPEN THE FRIDGE. GARY'S LUNCH LOOKS AT YOU. YOU LOOK AT GARY'S LUNCH. GARY IS STANDING BEHIND YOU. HE HAS ALWAYS BEEN STANDING BEHIND YOU. YOU HAVE DIED OF HUBRIS." },
+  microwave: { dead: "YOU MICROWAVE FISH. IN THE OFFICE. AT NOON. YOUR COWORKERS FORM A CIRCLE AROUND YOU IN SILENCE. YOU HAVE DIED OF SOCIAL CONSEQUENCES." },
   elevator: {
     text: "THE ELEVATOR ONLY GOES TO FLOORS YOU HAVE ALREADY BEEN TO. THERE ARE MANY BUTTONS. NONE ARE LABELED.",
-    choices: [["LOBBY", "lobby"], ["PRESS ALL BUTTONS", "basement"], ["WAIT", "waiting"]],
+    choices: [["LOBBY", "lobby"], ["PRESS ALL BUTTONS", "basement", "THE ELEVATOR SIGHS AND GOES DOWN. IT DOES NOT SAY WHY."], ["WAIT", "elevatorMusic"]],
   },
-  waiting: { dead: "THE ELEVATOR THINKS ABOUT IT FOR A WHILE. YOU HAVE DIED OF WAITING. (THE ELEVATOR OPENS ONTO THE LOBBY.)" },
+  elevatorMusic: {
+    text: "THE DOORS CLOSE. MUZAK PLAYS. IT IS A SMOOTH JAZZ VERSION OF THE NUMBER 4. THE DOORS OPEN ON FLOOR 2.5. IT IS ALL CUBICLES. SOMEONE WAVES.",
+    choices: [["EXIT", "employed"], ["STAY", "elevator", "YOU STAY IN THE ELEVATOR. THE SAXOPHONE SOLO ENDS. THE DOORS CLOSE."]],
+  },
+  employed: { dead: "YOU STEP ONTO FLOOR 2.5. YOU ARE IMMEDIATELY GIVEN A DESK, A BADGE, AND A RETIREMENT PLAN. YOU WORK HERE NOW. YOU HAVE DIED OF EMPLOYMENT." },
 
-  // the real route
+  // STAIRS: the real route (mostly)
   stairwell: {
     text: "THE STAIRWELL. ONE SIGN SAYS 'APPEALS: UP'. ANOTHER SAYS 'APPEALS: DOWN'. A THIRD SAYS 'PLEASE STOP READING SIGNS.'",
-    choices: [["UP", "roof"], ["DOWN", "basement"], ["READ SIGNS", "stairwell", "YOU READ THE SIGNS AGAIN. THE THIRD SIGN IS DISAPPOINTED IN YOU."], ["BACK", "lobby"]],
+    choices: [["UP", "roof"], ["DOWN", "basement"], ["BACK", "lobby"]],
   },
-  roof: { dead: "THE ROOF. IT IS LOVELY UP HERE. YOU CAN SEE TOAD SUCK, ARKANSAS. YOU HAVE DIED OF FRESH AIR." },
+  roof: {
+    text: "THE ROOF. IT IS LOVELY UP HERE. A GENTLE BREEZE. BIRDS. YOU CAN SEE ALL THE WAY TO TOAD SUCK, ARKANSAS.",
+    choices: [["ENJOY VIEW", "perspective"], ["DOWN", "stairwell"]],
+  },
+  perspective: { dead: "YOU ENJOY THE VIEW. YOU REALIZE LIFE IS MORE THAN FORMS. YOU ABANDON YOUR APPEAL AND BECOME A BEEKEEPER. YOU HAVE DIED OF PERSPECTIVE." },
   basement: {
     text: "THE BASEMENT. IT SMELLS LIKE OLD PAPER AND OLDER LUNCH. THREE DOORS ARE MARKED: 'DO NOT ENTER', 'APPEALS (TEMPORARY)', AND 'GARY'.",
     choices: [["APPEALS", "broom"], ["GARY", "gary"], ["DO NOT ENTER", "doors"]],
   },
-  broom: { dead: "IT IS A BROOM CLOSET WITH A PRINTED SIGN TAPED TO THE BROOM. THE BROOM LOOKS AT YOU. YOU HAVE DIED OF AWKWARDNESS." },
-  gary: { dead: "GARY IS HAVING LUNCH. WITHOUT LOOKING UP, GARY WAVES YOU AWAY WITH A SANDWICH. YOU HAVE DIED OF EMBARRASSMENT." },
+  broom: {
+    text: "A BROOM CLOSET. A PRINTED SIGN READING 'APPEALS' IS TAPED TO A BROOM. THE BROOM IS WEARING A TINY ROBE.",
+    choices: [["APPEAL", "overruled"], ["BACK", "basement"]],
+  },
+  overruled: { dead: "YOU PRESENT YOUR APPEAL TO THE BROOM. THE BROOM LISTENS PATIENTLY, THEN DENIES IT. YOU HAVE DIED OF BEING OVERRULED BY A BROOM." },
+  gary: {
+    text: "GARY IS EATING LUNCH. HE HAS NOT NOTICED YOU. HE IS CHEWING VERY LOUDLY.",
+    choices: [["ASK", "garyAsk"], ["SNEAK", "garySneak"], ["BACK", "basement"]],
+  },
+  garyAsk: { dead: "YOU ASK GARY WHERE ROOM 40-A IS. GARY POINTS AT HIS SANDWICH. THE SANDWICH POINTS AT YOU. YOU HAVE DIED OF EMBARRASSMENT." },
+  garySneak: { dead: "YOU TRY TO SNEAK PAST GARY. GARY HAS EXCELLENT PERIPHERAL VISION AND HAS BEEN WAITING FOR THIS MOMENT HIS ENTIRE CAREER. YOU HAVE DIED OF BEING SEEN." },
   doors: {
     text: "A CORRIDOR OF FIVE IDENTICAL DOORS. A NOTE IN GARY'S HANDWRITING SAYS 'ROOM 40-A IS DOOR 1.' THE DOORS ARE RENUMBERED EVERY NIGHT.",
     choices: ["1", "2", "3", "4", "5"].map((n) => [`DOOR ${n}`, n === goodDoor ? "found" : `door${n}`]),
   },
-  door1: { dead: "DOOR 1 IS GARY'S OTHER LUNCH. YOU HAVE SEEN TOO MUCH. YOU HAVE DIED OF KNOWING." },
-  door2: { dead: "DOOR 2 OPENS ONTO A SECOND LOBBY. IT IS THE FIRST LOBBY. YOU HAVE DIED OF DEJA VU." },
-  door3: { dead: "DOOR 3: ROOM 40-B, APPEALS OF APPEALS. A VOICE SAYS 'NOT YET.' YOU HAVE DIED OF BEING EARLY." },
-  door4: { dead: "DOOR 4 IS A MIRROR. YOU LOOK TIRED. YOU HAVE DIED OF EXHAUSTION." },
-  door5: { dead: "DOOR 5 LEADS OUTSIDE. IT IS RAINING. YOU HAVE DIED OF DYSENTERY." },
+  door1: { dead: "DOOR 1 IS GARY'S OTHER LUNCH ROOM. THERE ARE ELEVEN SANDWICHES, ALL LABELED 'GARY'. YOU HAVE DIED OF KNOWING TOO MUCH." },
+  door2: { dead: "DOOR 2 OPENS ONTO A LOBBY. IT IS THE LOBBY. YOU HAVE BEEN HERE BEFORE. YOU WILL BE HERE AGAIN. YOU HAVE DIED OF DEJA VU." },
+  door3: { dead: "DOOR 3 IS ROOM 40-B: APPEALS OF APPEALS. A VOICE SAYS 'NOT YET. WE HAVEN'T DENIED YOU ENOUGH.' YOU HAVE DIED OF BEING EARLY." },
+  door4: { dead: "DOOR 4 IS A MIRROR. YOU SEE SOMEONE WHO HAS BEEN FILLING OUT FORMS FOR AN HOUR. YOU HAVE DIED OF SELF-REFLECTION." },
+  door5: { dead: "DOOR 5 LEADS OUTSIDE INTO A THUNDERSTORM. YOU HAVE DIED OF DYSENTERY. WE DON'T KNOW HOW EITHER." },
   found: { text: "ROOM 40-A. A CLERK LOOKS UP, STARTLED. 'NOBODY FINDS THIS ROOM.' YOUR APPEAL IS ACCEPTED FOR DELIVERY." },
 };
 const termLog = $("term-log");
