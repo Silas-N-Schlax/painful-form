@@ -737,9 +737,9 @@ $("submit-appeal").addEventListener("click", async () => {
   modal.querySelector(".modal-card").focus();
   const flip = async (line, result) => {
     text.textContent = line;
-    coin.classList.remove("coin--flip");
+    coin.classList.remove("verdict-coin--flip");
     void coin.offsetWidth;
-    coin.classList.add("coin--flip");
+    coin.classList.add("verdict-coin--flip");
     await wait(1300);
     text.textContent = result;
     await wait(1600);
@@ -749,7 +749,7 @@ $("submit-appeal").addEventListener("click", async () => {
   await flip("Flipping…", "Heads! The appeal is gr… The Office requests best of three.");
   await flip("Flipping…", "Tails. One each.");
   await flip("Final flip…", "The coin has landed on its edge.");
-  coin.classList.add("coin--edge");
+  coin.classList.add("verdict-coin--edge");
   Records.appeal = { decision: decisionNo, outcome: "Denied (coin landed on its edge)", filedAt: new Date().toISOString() };
   text.textContent = `Per Office policy, ties go to the Office. Your appeal of decision ${decisionNo} is DENIED. ` +
     "The original decision (denied) is upheld, with additional denial for thoroughness. You may appeal this decision by filing Form 40-A.";

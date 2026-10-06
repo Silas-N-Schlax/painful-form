@@ -21,7 +21,17 @@
   --focus: #2491ff;
   --warn-bg: #faf3d1;
   --warn-line: #ffbe2e;
+  --info-bg: #e7f6f8;
+  --info-line: #99deea;
+  --file-tan: #f3ead9;
+  --file-tan-line: #d8c9a8;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --raise: 0 6px 18px -8px rgba(22, 42, 69, .35);
 }
+
+::selection { background: #c5d9ee; color: var(--ink); }
+input, textarea { caret-color: var(--link); }
 
 * { box-sizing: border-box; }
 
