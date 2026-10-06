@@ -279,9 +279,14 @@ $("terminal").addEventListener("click", (e) => { if (!e.target.closest("button")
 
 // The window buttons. None of them do what you want.
 const terminal = $("terminal");
+const unmaximize = () => {
+  terminal.classList.remove("terminal--maximized");
+  document.body.classList.remove("terminal-open");
+};
 $("term-close").addEventListener("click", async () => {
   if (terminal.classList.contains("terminal--closing")) return;
-  terminal.classList.remove("terminal--minimized", "terminal--maximized");
+  terminal.classList.remove("terminal--minimized");
+  unmaximize();
   terminal.classList.add("terminal--closing");
   await wait(900);
   termLog.replaceChildren();
@@ -297,7 +302,7 @@ $("term-close").addEventListener("click", async () => {
   termInput.focus();
 });
 $("term-min").addEventListener("click", () => {
-  terminal.classList.remove("terminal--maximized");
+  unmaximize();
   const minimized = terminal.classList.toggle("terminal--minimized");
   termPrint(minimized
     ? "MINIMIZED FOR YOUR CONVENIENCE. EVERYTHING STILL WORKS. GOOD LUCK READING IT."
