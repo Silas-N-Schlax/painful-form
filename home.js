@@ -52,7 +52,7 @@ function renderAccount() {
   const yearsIn = Math.floor((Date.now() - new Date(applicant.filedAt)) / (365.25 * 864e5)) + 1;
   list.replaceChildren(
     row("Applicant", `${applicant.name}, #${applicant.number.toLocaleString()}`),
-    row("Form 27B/6", `Filed ${formatFiledDate(applicant.filedAt)}`, `Status: Pending (year ${yearsIn} of 84–97)`),
+    row("Form 27B/6", `Filed ${formatFiledDate(applicant.filedAt)}`, `Status: Pending (year ${yearsIn} of 84–97). Also denied in advance, for efficiency.`),
     ...(application ? [row("Form 27B/7", `Filed ${formatFiledDate(application.filedAt)}`, application.status)] : []),
     ...(Records.appeal ? [row("Form 40-A", `Filed ${formatFiledDate(Records.appeal.filedAt)}`, `Appeal of decision ${Records.appeal.decision}: ${Records.appeal.outcome}`)] : []),
     ...(Records.recordsRequest ? [row("Form 12-R", `Filed ${formatFiledDate(Records.recordsRequest.filedAt)}`, `Status: ${Records.recordsRequest.status}. Pickup ${Records.recordsRequest.pickup}`)] : []),

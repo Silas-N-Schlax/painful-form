@@ -300,7 +300,8 @@
     "Congratulations. You've filed every form the Office offers.",
     "Nobody has ever filed every form.",
     "The lunches. The sock. The eleven sandwiches. The coin that landed on its edge.",
-    "It was me. It was always me.",
+    "The supervisor who approved your application. The judge at your hearing. The clerk on the 3:47 a.m. shift.",
+    "It was me. It was always me. The Office is very understaffed.",
     "Before your records can be closed, there is one final review.",
     "I'll be conducting it personally.",
   ];

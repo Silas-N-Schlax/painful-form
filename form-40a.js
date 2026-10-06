@@ -225,7 +225,7 @@ function describe(id) {
   if (id === "found") {
     done.maze = true;
     termInput.disabled = true;
-    termPrint(`DELIVERED IN ${steps} STEPS. THE BUILDING RECORD IS 2 STEPS, HELD BY A PIGEON WHO WORKS HERE.`, "win");
+    termPrint(`DELIVERED IN ${steps} STEPS. THE BUILDING RECORD IS 2 STEPS, HELD BY DAVE, THE PIGEON FROM THE MAILROOM.`, "win");
     ok($("maze-error"), "✓ Appeal delivered to Room 40-A.");
     return;
   }
@@ -590,8 +590,8 @@ const candidates = [
   { name: "Kevin", bio: "A different Kevin. Had lunch with Gary in 2019 and still talks about it.", kevin: true, lunch: true },
   { name: "Professor", bio: "A duck. Holds a PhD in an unrelated field.", duck: true },
   { name: "Dale", bio: "Plumber. Once appealed a parking ticket and won.", appeal: true },
-  { name: "Fern #1", bio: "Potted fern. Impartial by nature.", fern: true },
-  { name: "Fern #2", bio: "Also a potted fern. Leans slightly toward the window.", fern: true },
+  { name: "Gerald", bio: "The office fern. Has witnessed several changes of address. Impartial by nature.", fern: true },
+  { name: "Fern #2", bio: "A potted fern who is not Gerald. Leans slightly toward the window.", fern: true },
   { name: "Rosa", bio: "Baker. Always brings her own lunch." },
   { name: "Theo", bio: "Student. Will be honest about everything, loudly." },
   { name: "Larry", bio: "Gary's cousin. Has never had lunch with Gary. They don't talk." },
@@ -636,7 +636,7 @@ $("jury-swear").addEventListener("click", () => {
     return;
   }
   done.jury = true;
-  ok(err, "✓ The jury is sworn in. The fern is taking notes.");
+  ok(err, "✓ The jury is sworn in. The fern is taking notes. (If it's Gerald, he's done this before.)");
 });
 
 /* ---------- 9. SIGNATURE: Etch-A-Sketch ---------- */

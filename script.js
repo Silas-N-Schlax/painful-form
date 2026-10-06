@@ -437,20 +437,20 @@ newCaptcha();
 /* ---------- 9. TERMS ---------- */
 const clauses = [
   "By reading this sentence you agree to have read this sentence.",
-  "The Department reserves the right to reserve rights, including but not limited to the right to reserve additional rights at a later date.",
-  "Applicant agrees that all applications submitted are the property of the Department, as is the applicant's lunch, if left unattended.",
-  "Any disputes arising from this Agreement shall be resolved by a single game of rock-paper-scissors, best of one, Department goes second.",
-  "The applicant acknowledges that 'business days' are defined solely at the discretion of the Department and may include leap days that do not exist.",
+  "The Office reserves the right to reserve rights, including but not limited to the right to reserve additional rights at a later date.",
+  "Applicant agrees that all applications submitted are the property of the Office, as is the applicant's lunch, if left unattended.",
+  "Any disputes arising from this Agreement shall be resolved by a single game of rock-paper-scissors, best of one, the Office goes second.",
+  "The applicant acknowledges that 'business days' are defined solely at the discretion of the Office and may include leap days that do not exist.",
   "Section 4(b) has been intentionally left blank. Section 4(b) is binding.",
   "Applicant waives the right to be annoyed by this form.",
-  "The Department is not liable for any loss of time, sanity, or will to live incurred while completing Form 27B/6.",
+  "The Office is not liable for any loss of time, sanity, or will to live incurred while completing Form 27B/6.",
   "Clause 11 supersedes Clause 12. Clause 12 supersedes Clause 11. Please consult Clause 13.",
   "Clause 13: Good luck.",
 ];
 const moreClauses = [
   "ADDENDUM A: New terms have been added since you started scrolling. You agree to those as well.",
   "The applicant agrees to agree to future terms not yet written, conceived, or dreamed.",
-  "Scrolling to the bottom of this box does not constitute reading it. The Department knows.",
+  "Scrolling to the bottom of this box does not constitute reading it. The Office knows.",
   "ADDENDUM B: This addendum exists.",
   "Any resemblance to a reasonable form is purely coincidental.",
 ];
@@ -510,7 +510,7 @@ submit.addEventListener("pointerenter", () => {
 
 function validate() {
   const errs = [];
-  if (!state.name) errs.push("Name has not been accepted by the Department.");
+  if (!state.name) errs.push("Name has not been accepted by the Office.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) errs.push("Email is not a valid email.");
   if ($("age").value === "") errs.push("Please select an age.");
   else if (+$("age").value < 13 || +$("age").value > 110) errs.push("Age is not acceptable.");
@@ -547,7 +547,7 @@ async function runSubmission() {
   }
   fill.style.width = "99%";
   const stalls = [
-    ["Almost there…", "Contacting the Department."],
+    ["Almost there…", "Contacting the Office."],
     ["Almost there…", "Faxing your application."],
     ["Almost there…", "Fax machine is out of paper. Refilling."],
     ["Almost there…", "Waiting for Gary to get back from lunch."],
