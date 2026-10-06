@@ -70,6 +70,9 @@ a:hover { color: var(--link-hover); }
 /* footer */
 .site-footer { margin-top: 40px; background: var(--navy-dark); color: #c5d0de; font-size: 14px; padding: 28px 0; }
 .site-footer__inner p { margin: 0 0 6px; }
+.site-footer__inner .site-footer__credit { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(197, 208, 222, .2); }
+.site-footer__credit a { color: var(--white); text-underline-offset: 3px; }
+.site-footer__credit a:hover { color: var(--gold); }
 .site-footer__name { font: 700 17px Georgia, serif; color: var(--white); }
 
 @media (max-width: 640px) {
