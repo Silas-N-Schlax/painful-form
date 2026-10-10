@@ -86,14 +86,16 @@ a:hover { color: var(--link-hover); }
   inset: 0;
   z-index: 100;
   display: grid;
-  place-items: center;
-  padding: 16px;
+  /* Pinned to the top, not centered: insults of different lengths would otherwise shift the card
+     and move the penance button out from under the cursor */
+  place-items: start center;
+  padding: max(16px, 6vh) 16px 16px;
   background: rgba(22, 42, 69, .7);
 }
 .snoop__card {
   width: 100%;
   max-width: 460px;
-  max-height: calc(100dvh - 32px);
+  max-height: calc(100dvh - max(16px, 6vh) - 16px);
   overflow-y: auto;
   padding: 24px 28px 28px;
   background: var(--white);
@@ -105,7 +107,7 @@ a:hover { color: var(--link-hover); }
 .snoop__card:focus { outline: none; }
 .snoop__stamp {
   display: inline-block;
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   padding: 3px 8px;
   border: 2px solid var(--red);
   color: var(--red);
@@ -130,3 +132,65 @@ a:hover { color: var(--link-hover); }
 }
 .snoop__btn:hover { background: #8b0707; }
 .snoop__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.snoop__btn:disabled { opacity: .45; cursor: not-allowed; }
+.snoop__btn:disabled:hover { background: var(--red); }
+.snoop__penance { margin-top: 18px; padding: 14px 16px 16px; background: var(--red-bg); border-left: 4px solid var(--red); }
+.snoop__penance[hidden] { display: none; }
+.snoop__card .snoop__rule { margin: 0; font-size: 14px; }
+.snoop__click {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--red);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--red);
+  font: 700 18px/1.2 var(--mono);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.snoop__click:hover { background: #fff6f3; }
+.snoop__click:active { transform: translateY(1px); }
+.snoop__click:disabled { cursor: default; opacity: .6; }
+.snoop__click:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.snoop__card .snoop__mock { min-height: 3em; margin: 10px 0 0; font-style: italic; }
+.snoop__verdict {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(60, 0, 0, .75);
+  animation: snoop-slam .25s ease-out;
+}
+.snoop__verdict-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 28px;
+  background: var(--white);
+  color: var(--ink);
+  border: 4px solid var(--red);
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .8);
+}
+.snoop__verdict-stamp {
+  display: inline-block;
+  margin: 8px 0 30px;
+  padding: 6px 18px;
+  border: 4px double var(--red);
+  color: var(--red);
+  font: 900 34px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+.snoop__verdict h3 { margin: 0 0 12px; font-size: 26px; color: var(--red); }
+.snoop__verdict p { margin: 10px 0 0; }
+.snoop__verdict .snoop__verdict-bill { font-weight: 700; }
+@keyframes snoop-slam { from { opacity: 0; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .snoop__verdict { animation: none; } }
+.snoop__verdict .snoop__verdict-reason { padding: 8px 10px; background: var(--red-bg); color: var(--red); font: 700 13px/1.4 var(--mono); }
