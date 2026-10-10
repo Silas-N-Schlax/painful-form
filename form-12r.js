@@ -1,5 +1,5 @@
 // Form 12-R: Request a Copy of Your Records. The Office does not enjoy giving out records.
-const applicant = Records.applicant;
+const applicant = Records.applicantOrStandIn;
 const done = {
   archive: false, card: false, sketch: false, consent: false, reason: false,
   copies: false, copier: false, slot: false, credits: false, security: false,

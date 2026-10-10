@@ -7,13 +7,12 @@
 
   // Leave the tools alone while working on the site locally. Open any page with ?snoop to test the
   // trap; it then stays on for the rest of the tab, even after clicking through to other pages.
-  const local = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
   let testing = false;
   try {
     if (new URLSearchParams(location.search).has("snoop")) sessionStorage.setItem(TEST, "1");
     testing = !!sessionStorage.getItem(TEST);
   } catch { /* no testing without session storage */ }
-  if (local && !testing) return;
+  if (isLocalDev && !testing) return;
 
   let popup = null;
 

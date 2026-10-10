@@ -1,4 +1,4 @@
-const applicant = Records.applicant;
+const applicant = Records.applicantOrStandIn;
 const done = { number: false, type: false, about: false, stars: false, doc: false, print: false, gary: false, method: false };
 
 if (!applicant) {

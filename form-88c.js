@@ -1,4 +1,4 @@
-const applicant = Records.applicant;
+const applicant = Records.applicantOrStandIn;
 const done = {
   applicant: false, door: false, street: false, city: false,
   date: false, reason: false, fee: false, signature: false, witness: false,

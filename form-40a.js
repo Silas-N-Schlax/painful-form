@@ -1,5 +1,5 @@
 // Form 40-A: Appeal a Decision. Every step is beatable. Eventually.
-const applicant = Records.applicant;
+const applicant = Records.applicantOrStandIn;
 const done = {
   deadline: false, maze: false, ad: false, oath: false, haiku: false,
   argument: false, custody: false, jury: false, signature: false,

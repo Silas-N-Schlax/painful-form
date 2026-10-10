@@ -1,6 +1,19 @@
+// Running the site locally (localhost, or a file opened directly) rather than the live site
+const isLocalDev = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+
 // The Office's filing cabinet: everything submitted is kept in this browser's localStorage.
 const Records = (() => {
   const KEY = "oar-records";
+
+  // Stands in for a filed Form 27B/6 while developing locally. Never saved.
+  const standIn = {
+    number: 1234567,
+    name: "Kevin",
+    email: "kevin@example.com",
+    mailTo: "Toad Suck, Arkansas",
+    address: { street: "1 TEST ST", apt: "", city: "Springfield", state: "AR", zip: "72000", country: "United States" },
+    filedAt: "2025-01-01T00:00:00.000Z",
+  };
 
   function load() {
     try {
@@ -23,6 +36,8 @@ const Records = (() => {
   return {
     get applicant() { return load().applicant || null; },
     set applicant(value) { update("applicant", value); },
+    // What the later forms check before letting you in. Locally, they don't require Form 27B/6 for now.
+    get applicantOrStandIn() { return load().applicant || (isLocalDev ? standIn : null); },
     get application() { return load().application || null; },
     set application(value) { update("application", value); },
     get boss() { return load().boss || null; },
