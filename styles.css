@@ -838,3 +838,12 @@ body.terminal-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .verdict-coin--flip { animation: none; } .terminal { transition: none; } }
 @media (max-width: 560px) { .clerks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Release notes */
+.release + .release { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); }
+.release__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 10px; }
+.release__head h2 { font-size: 26px; }
+.release__date { margin: 0; font: 14px var(--mono); color: var(--muted); }
+.release h3 { margin: 22px 0 8px; font-size: 18px; color: var(--navy); }
+.release ul { margin: 0; padding-left: 22px; }
+.release li { margin: 0 0 8px; line-height: 1.55; }
