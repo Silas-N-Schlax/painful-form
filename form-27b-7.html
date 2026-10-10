@@ -92,8 +92,12 @@
       <section class="field">
         <label for="doc">5. Supporting document</label>
         <input id="doc" class="file" type="file">
-        <p class="hint">Attach any document that supports your application. Fax format required.</p>
-        <p class="error" id="doc-error"></p>
+        <p class="hint">Attach any document that supports your application. Fax format required. Your document is scanned on your own computer and never sent anywhere. We can't afford the bandwidth.</p>
+        <p class="error" id="doc-error" aria-live="polite"></p>
+        <figure class="fax" id="fax" hidden>
+          <canvas id="fax-page" role="img" aria-label="Your document, as received by the Office's fax machine"></canvas>
+          <figcaption>As received by the Office's fax machine.</figcaption>
+        </figure>
       </section>
 
       <!-- 6. FINGERPRINT -->

@@ -468,6 +468,10 @@ fieldset > legend { padding: 0; }
 .file { display: block; width: 100%; padding: 8px; font: 15px system-ui, sans-serif; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .file::file-selector-button { margin-right: 12px; padding: 7px 12px; font: 700 14px system-ui, sans-serif; color: var(--link); background: var(--white); border: 2px solid var(--link); border-radius: var(--radius-sm); cursor: pointer; }
 .file::file-selector-button:hover { background: var(--hover); color: var(--link-hover); border-color: var(--link-hover); }
+.fax { margin: 14px 0 0; max-width: 300px; }
+.fax[hidden] { display: none; }
+.fax canvas { display: block; width: 100%; height: auto; border: 1px solid var(--file-tan-line); box-shadow: var(--raise); transform: rotate(-1deg); }
+.fax figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 
 /* 27B/7: fingerprint pad */
 .print-pad {
